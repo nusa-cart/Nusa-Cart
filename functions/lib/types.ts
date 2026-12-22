@@ -33,7 +33,21 @@ export interface R2Object {
   size: number;
   etag: string;
   httpEtag?: string;
+  uploaded?: Date;
   httpMetadata?: R2HttpMetadata;
+  customMetadata?: Record<string, string>;
+}
+
+export interface R2ListOptions {
+  prefix?: string;
+  limit?: number;
+  cursor?: string;
+}
+
+export interface R2Objects {
+  objects: R2Object[];
+  truncated: boolean;
+  cursor?: string;
 }
 
 export interface R2ObjectBody extends R2Object {
@@ -49,6 +63,7 @@ export interface R2PutOptions {
 export interface R2Bucket {
   get(key: string): Promise<R2ObjectBody | null>;
   head(key: string): Promise<R2Object | null>;
+  list(options?: R2ListOptions): Promise<R2Objects>;
   put(
     key: string,
     value: ArrayBuffer | ArrayBufferView | ReadableStream<Uint8Array> | string | Blob,

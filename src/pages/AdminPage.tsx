@@ -10,6 +10,7 @@ import {
   Eye,
   FileText,
   Globe,
+  HardDrive,
   Layers,
   LayoutDashboard,
   Loader2,
@@ -32,9 +33,12 @@ import {
 } from 'lucide-react';
 import { AdminArticlesPanel } from '../components/admin/AdminArticlesPanel';
 import { AdminCategoriesPanel } from '../components/admin/AdminCategoriesPanel';
+import { AdminMediaPanel } from '../components/admin/AdminMediaPanel';
 import { AdminOverviewPanel, AdminSection } from '../components/admin/AdminOverviewPanel';
 import { AdminSettingsPanel } from '../components/admin/AdminSettingsPanel';
 import { ShippingLabelPrintModal } from '../components/admin/ShippingLabelPrintModal';
+import { RichTextEditor } from '../components/RichTextEditor';
+import { sanitizeRichHtml } from '../lib/richContent';
 import { SEED_ARTICLES } from '../data/articlesSeed';
 import {
   COLOR_PALETTE,
@@ -101,6 +105,7 @@ const SIDEBAR_ITEMS: Array<{
   { id: 'products', label: 'Produk & Stok', icon: Package },
   { id: 'categories', label: 'Kategori & Ikon', icon: Layers },
   { id: 'articles', label: 'Artikel & SEO', icon: FileText },
+  { id: 'media', label: 'R2 Media', icon: HardDrive },
   { id: 'settings', label: 'Pengaturan Website', icon: Settings },
 ];
 
@@ -1600,7 +1605,21 @@ export const AdminPage: React.FC = () => {
             />
           )}
 
-          {/* Section 5: Website Settings */}
+          {/* Section 6: R2 Media Library */}
+          {activeSection === 'media' && (
+            <AdminMediaPanel
+              onFeedback={(msg) => {
+                setErrorMsg('');
+                setFeedbackMsg(msg);
+              }}
+              onError={(msg) => {
+                setFeedbackMsg('');
+                setErrorMsg(msg);
+              }}
+            />
+          )}
+
+          {/* Section 7: Website Settings */}
           {activeSection === 'settings' && (
             <AdminSettingsPanel
               settings={settings}
@@ -2252,18 +2271,26 @@ export const AdminPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Deskripsi Produk
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Deskripsi Produk Lengkap (Rich Text)
                 </label>
-                <textarea
-                  rows={3}
-                  required
-                  maxLength={600}
+                <RichTextEditor
                   value={editingProduct.deskripsi}
-                  onChange={(e) =>
-                    setEditingProduct({ ...editingProduct, deskripsi: e.target.value })
+                  maxLength={15000}
+                  uploadFolder="products"
+                  getAuthToken={async () => {
+                    try {
+                      return user ? await user.getIdToken() : null;
+                    } catch {
+                      return null;
+                    }
+                  }}
+                  onChange={(html) =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      deskripsi: sanitizeRichHtml(html).slice(0, 15000),
+                    })
                   }
-                  className="w-full p-3 rounded-lg border border-slate-300 text-sm"
                 />
               </div>
 

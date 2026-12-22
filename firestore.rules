@@ -236,7 +236,7 @@ service cloud.firestore {
         ))
         && data.deskripsi is string
         && data.deskripsi.size() >= 5
-        && data.deskripsi.size() <= 600
+        && data.deskripsi.size() <= 15000
         && data.updatedAt is timestamp;
     }
 

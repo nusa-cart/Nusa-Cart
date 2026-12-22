@@ -18,6 +18,7 @@ export type AdminSection =
   | 'products'
   | 'categories'
   | 'articles'
+  | 'media'
   | 'settings';
 
 interface AdminOverviewPanelProps {

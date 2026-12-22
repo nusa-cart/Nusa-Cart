@@ -2,6 +2,7 @@ import * as articlesRoute from '../functions/api/articles/index';
 import * as categoriesRoute from '../functions/api/categories/index';
 import * as healthRoute from '../functions/api/health';
 import * as mediaKeyRoute from '../functions/api/media/[[key]]';
+import * as mediaListRoute from '../functions/api/media/list';
 import * as mediaUploadRoute from '../functions/api/media/upload';
 import * as orderByIdRoute from '../functions/api/orders/[id]';
 import * as ordersRoute from '../functions/api/orders/index';
@@ -136,6 +137,13 @@ export default {
           return orderByIdRoute.onRequestPatch(
             makeContext(request, env, ctx, { id })
           );
+        }
+        return jsonResponse({ error: 'Method not allowed.' }, 405, request);
+      }
+
+      if (pathname === '/api/media/list') {
+        if (method === 'GET') {
+          return mediaListRoute.onRequestGet(makeContext(request, env, ctx, {}));
         }
         return jsonResponse({ error: 'Method not allowed.' }, 405, request);
       }

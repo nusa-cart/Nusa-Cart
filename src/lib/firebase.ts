@@ -766,7 +766,7 @@ export async function saveProductToFirestore(product: Product): Promise<Product>
       .map((g) => g.trim().slice(0, 58000))
       .filter(Boolean)
       .slice(0, 5),
-    deskripsi: (product.deskripsi.trim() || cleanName).slice(0, 600),
+    deskripsi: (product.deskripsi.trim() || cleanName).slice(0, 15000),
     updatedAt: serverTimestamp(),
   };
 

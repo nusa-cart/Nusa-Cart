@@ -266,7 +266,7 @@
         },
         "deskripsi": {
           "type": "string",
-          "maxLength": 600
+          "maxLength": 15000
         },
         "updatedAt": {
           "type": "string",

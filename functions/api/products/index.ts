@@ -191,7 +191,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
         JSON.stringify(sanitizeList(body.fiturUtama, 10, 160)),
         gambar,
         JSON.stringify(galeri),
-        String(body.deskripsi ?? nama).trim().slice(0, 600),
+        String(body.deskripsi ?? nama).trim().slice(0, 15000),
         updatedAt
       )
       .run();

@@ -11,6 +11,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { PreOrderConfigurator } from '../components/PreOrderConfigurator';
+import { SafeRichContent } from '../components/SafeRichContent';
 import { useSiteSettings } from '../context/SiteContext';
 import {
   MATERIAL_VARIANTS,
@@ -18,6 +19,7 @@ import {
   STUDIO_COVER_GALLERY,
 } from '../data/catalog';
 import { useCatalogProducts } from '../hooks/useCatalogProducts';
+import { extractPlainText } from '../lib/richContent';
 import { MaterialType } from '../types/nuscart';
 
 export const ProductDetailPage: React.FC = () => {
@@ -51,7 +53,10 @@ export const ProductDetailPage: React.FC = () => {
     document.title = `${product.nama} — 3 Varian Bahan · ${settings.brandName}`;
     const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', `${product.subjudul}. ${product.deskripsi}`.slice(0, 160));
+      metaDesc.setAttribute(
+        'content',
+        `${product.subjudul}. ${extractPlainText(product.deskripsi)}`.slice(0, 160)
+      );
     }
   }, [product, settings.brandName]);
 
@@ -214,9 +219,7 @@ export const ProductDetailPage: React.FC = () => {
                   <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5 tracking-tight">
                     {product.nama}
                   </h1>
-                  <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-                    {product.deskripsi}
-                  </p>
+                  <SafeRichContent content={product.deskripsi} className="mt-3" />
                 </div>
 
                 {/* Spec Grid */}
