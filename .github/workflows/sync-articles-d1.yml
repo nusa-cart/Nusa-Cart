@@ -1,0 +1,52 @@
+name: Sync Articles & Schema to Cloudflare D1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/data/articlesSeed.ts'
+      - 'cloudflare/migrations/**'
+      - 'scripts/sync-articles-to-d1.ts'
+      - '.github/workflows/sync-articles-d1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-d1-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-d1:
+    name: Migrate & Upsert Articles to nusacart-db
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required Cloudflare secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ERROR: Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Repository Secrets."
+            exit 1
+          fi
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate safe UPSERT SQL from articlesSeed.ts
+        run: bun run d1:sync-articles:sql
+
+      - name: Apply D1 schema migrations
+        run: bunx wrangler d1 migrations apply nusacart-db --remote
+
+      - name: Sync seed articles to D1 (preserves admin-edited articles)
+        run: bunx wrangler d1 execute nusacart-db --remote --file=cloudflare/generated/seed_articles.sql
