@@ -20,6 +20,7 @@ import {
   fetchAllOrdersForAdmin,
   fetchOrderById,
   fetchUserOrders,
+  getGoogleAuthErrorMessage,
   isAdminUser,
   signInWithGoogle,
   signOutUser,
@@ -79,6 +80,7 @@ export const OrdersPage: React.FC = () => {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
 
   const isAdmin = isAdminUser(user);
 
@@ -164,11 +166,15 @@ export const OrdersPage: React.FC = () => {
   };
 
   const handleSignIn = async () => {
+    if (signingIn) return;
     setErrorMsg('');
+    setSigningIn(true);
     try {
       await signInWithGoogle();
-    } catch {
-      setErrorMsg('Login Google dibatalkan atau gagal diproses.');
+    } catch (err) {
+      setErrorMsg(getGoogleAuthErrorMessage(err));
+    } finally {
+      setSigningIn(false);
     }
   };
 
@@ -249,11 +255,16 @@ export const OrdersPage: React.FC = () => {
             {!user ? (
               <button
                 type="button"
+                disabled={signingIn}
                 onClick={handleSignIn}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed rounded-lg transition-colors whitespace-nowrap"
               >
-                <LogIn className="w-4 h-4" />
-                Masuk Google (Sinkron Akun)
+                {signingIn ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <LogIn className="w-4 h-4" />
+                )}
+                {signingIn ? 'Membuka Google...' : 'Masuk Google (Sinkron Akun)'}
               </button>
             ) : (
               <div className="flex items-center gap-3 pl-2">

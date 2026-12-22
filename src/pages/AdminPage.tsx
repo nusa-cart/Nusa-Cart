@@ -56,6 +56,7 @@ import {
   deleteProductFromFirestore,
   fetchAllArticlesForAdmin,
   fetchAllOrdersForAdmin,
+  getGoogleAuthErrorMessage,
   isAdminUser,
   saveProductToFirestore,
   signInWithGoogle,
@@ -232,6 +233,7 @@ export const AdminPage: React.FC = () => {
 
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
 
   const isAdmin = isAdminUser(user);
 
@@ -284,11 +286,15 @@ export const AdminPage: React.FC = () => {
   }, [authReady, isAdmin]);
 
   const handleSignIn = async () => {
+    if (signingIn) return;
     setErrorMsg('');
+    setSigningIn(true);
     try {
       await signInWithGoogle();
-    } catch {
-      setErrorMsg('Login Google dibatalkan atau gagal diproses.');
+    } catch (err) {
+      setErrorMsg(getGoogleAuthErrorMessage(err));
+    } finally {
+      setSigningIn(false);
     }
   };
 
@@ -662,11 +668,16 @@ export const AdminPage: React.FC = () => {
 
           <button
             type="button"
+            disabled={signingIn}
             onClick={handleSignIn}
-            className="w-full h-12 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+            className="w-full h-12 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed rounded-lg transition-colors"
           >
-            <LogIn className="w-4 h-4" />
-            Masuk Admin dengan Google
+            {signingIn ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <LogIn className="w-4 h-4" />
+            )}
+            {signingIn ? 'Membuka Login Google...' : 'Masuk Admin dengan Google'}
           </button>
         </div>
       </div>
@@ -688,21 +699,26 @@ export const AdminPage: React.FC = () => {
               Anda saat ini masuk sebagai <strong>{user.email}</strong>. Portal ini hanya dapat diakses oleh akun administrator resmi ({COMPANY_INFO.email}).
             </p>
           </div>
+          {errorMsg && (
+            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800 leading-relaxed">
+              {errorMsg}
+            </div>
+          )}
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={async () => {
-                await signOutUser();
-                await signInWithGoogle();
-              }}
-              className="flex-1 h-11 px-4 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+              disabled={signingIn}
+              onClick={handleSignIn}
+              className="flex-1 h-11 px-4 inline-flex items-center justify-center gap-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed rounded-lg transition-colors whitespace-nowrap"
             >
-              Ganti Akun Admin
+              {signingIn && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+              {signingIn ? 'Membuka Google...' : 'Ganti Akun Admin'}
             </button>
             <button
               type="button"
+              disabled={signingIn}
               onClick={() => signOutUser()}
-              className="h-11 px-4 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap"
+              className="h-11 px-4 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap"
             >
               Keluar
             </button>

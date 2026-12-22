@@ -136,9 +136,54 @@ export function subscribeAuth(
   });
 }
 
+export function getGoogleAuthErrorMessage(error: unknown): string {
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code || '')
+      : '';
+  const hostname =
+    typeof window !== 'undefined' && window.location?.hostname
+      ? window.location.hostname
+      : 'domain ini';
+
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domain "${hostname}" belum diizinkan di Firebase Authentication. Tambahkan domain ini di Firebase Console → Authentication → Settings → Authorized domains.`;
+    case 'auth/popup-blocked':
+      return 'Popup login Google diblokir oleh browser. Izinkan popup untuk situs ini atau buka halaman ini langsung di tab browser baru.';
+    case 'auth/popup-closed-by-user':
+      return 'Jendela login Google ditutup sebelum proses selesai. Silakan coba lagi dan selesaikan pemilihan akun.';
+    case 'auth/cancelled-popup-request':
+      return 'Permintaan login sebelumnya dibatalkan karena tombol diklik lebih dari sekali. Silakan klik tombol login satu kali.';
+    case 'auth/operation-not-allowed':
+      return 'Metode login Google belum diaktifkan di Firebase Console (Authentication → Sign-in method → Google).';
+    case 'auth/network-request-failed':
+      return 'Koneksi ke layanan login Google gagal. Periksa koneksi internet, ad-blocker, atau VPN Anda lalu coba lagi.';
+    case 'auth/web-storage-unsupported':
+      return 'Browser memblokir penyimpanan sesi (cookie/storage) yang dibutuhkan untuk login Google. Pastikan cookie pihak ketiga atau penyimpanan browser diaktifkan.';
+    case 'auth/user-disabled':
+      return 'Akun Google ini dinonaktifkan pada sistem autentikasi.';
+    case 'auth/internal-error':
+      return 'Terjadi kendala internal pada layanan autentikasi Google. Pastikan domain sudah terdaftar di Authorized domains dan coba lagi.';
+    default:
+      return code
+        ? `Login Google gagal diproses (${code}). Silakan coba lagi.`
+        : 'Login Google dibatalkan atau gagal diproses. Silakan coba lagi.';
+  }
+}
+
 export async function signInWithGoogle(): Promise<User> {
-  const result = await signInWithPopup(auth, googleProvider);
-  return result.user;
+  try {
+    const result = await signInWithPopup(auth, googleProvider);
+    return result.user;
+  } catch (error) {
+    const code =
+      typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code?: unknown }).code || '')
+        : 'unknown';
+    console.error('Google Sign-In Error:', code, error);
+    throw error;
+  }
 }
 
 export async function signOutUser(): Promise<void> {
