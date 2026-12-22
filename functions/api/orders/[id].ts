@@ -6,8 +6,8 @@ import {
   requireAdmin,
   timingSafeEqual,
 } from '../../lib/auth';
+import { mapOrderRow } from '../../lib/mappers';
 import { CfPagesContext } from '../../lib/types';
-import { mapOrderRow } from './index';
 
 const ALLOWED_ORDER_STATUSES = [
   'Menunggu Pembayaran',

@@ -13,22 +13,19 @@ Konfigurasi ini sudah disiapkan agar repositori GitHub Nuscart siap di-deploy ke
 - **R2 S3 API Endpoint (untuk script eksternal saja):**
   `https://a2f415bc3aa59463dc493ad3dabb5992.r2.cloudflarestorage.com/nusacart-media`
 
-## 1. Pengaturan Build di Cloudflare Pages
-Masuk ke **Cloudflare Dashboard → Workers & Pages → Project Nusacart → Settings → Build & deployments**:
-- **Framework preset:** `Vite`
+## 1. Pengaturan Build di Cloudflare (Workers & Pages)
+Repository ini sudah dikonfigurasi agar siap langsung di-deploy menggunakan **Cloudflare Workers with Static Assets** (`wrangler.toml`, default Git deploy di Cloudflare saat ini):
 - **Build command:** `npm run build`
-- **Build output directory:** `dist`
-
-File `public/_redirects` sudah disiapkan agar routing SPA (`/katalog`, `/keranjang`, `/pembayaran/:id`, `/admin`, dll.) berjalan mulus.
+- **Deploy command:** `npx wrangler deploy`
+- **Node version:** `22` (sudah dipin lewat file `.node-version`)
+- **SPA Routing:** Ditangani otomatis oleh `not_found_handling = "single-page-application"` di `wrangler.toml` (tanpa `_redirects` yang bisa memicu infinite loop).
+- **Jika memakai Cloudflare Pages lama:** gunakan `-c wrangler.pages.toml` (`npx wrangler pages deploy -c wrangler.pages.toml`).
 
 ## 2. Pastikan Binding D1 & R2 Terpasang
-Binding sudah ditulis di `wrangler.toml`, namun pastikan juga di **Settings → Functions → Bindings** pada project Cloudflare Pages:
-- **D1 database bindings:**
-  - Variable name: `DB`
-  - D1 database: `nusacart-db`
-- **R2 bucket bindings:**
-  - Variable name: `MEDIA`
-  - R2 bucket: `nusacart-media`
+Binding sudah otomatis tercantum di `wrangler.toml`:
+- **D1 database binding:** Variable `DB` → `nusacart-db` (`194a1b36-80af-4c6f-8fae-f7b0643969ef`)
+- **R2 bucket binding:** Variable `MEDIA` → `nusacart-media`
+- **Assets binding:** Variable `ASSETS` → `./dist` (otomatis dibuat saat deploy Worker)
 
 ## 3. Jalankan Migrasi Skema Tabel D1
 Pilih salah satu cara berikut:

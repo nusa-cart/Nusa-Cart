@@ -60,6 +60,9 @@ export interface R2Bucket {
 export interface Env {
   DB: D1Database;
   MEDIA: R2Bucket;
+  ASSETS?: {
+    fetch(request: Request): Promise<Response>;
+  };
   D1_DATABASE_NAME?: string;
   R2_BUCKET_NAME?: string;
   R2_PUBLIC_BASE_URL?: string;

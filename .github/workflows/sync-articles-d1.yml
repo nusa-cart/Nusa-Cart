@@ -36,17 +36,16 @@ jobs:
             exit 1
           fi
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
       - name: Generate safe UPSERT SQL from articlesSeed.ts
-        run: bun run d1:sync-articles:sql
+        run: npx --yes tsx scripts/sync-articles-to-d1.ts
 
       - name: Apply D1 schema migrations
-        run: bunx wrangler d1 migrations apply nusacart-db --remote
+        run: npx --yes wrangler@latest d1 migrations apply nusacart-db --remote
 
       - name: Sync seed articles to D1 (preserves admin-edited articles)
-        run: bunx wrangler d1 execute nusacart-db --remote --file=cloudflare/generated/seed_articles.sql
+        run: npx --yes wrangler@latest d1 execute nusacart-db --remote --file=cloudflare/generated/seed_articles.sql
