@@ -1,0 +1,8 @@
+{
+  "name": "Nuscart - Cover Mobil Custom Pre-Order",
+  "description": "Marketplace dan pre-order sarung mobil custom berbahan Taslan dan Polyester anti-air serta UV protection untuk semua merek dan tipe mobil oleh PT Nusacart Asri Niaga.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

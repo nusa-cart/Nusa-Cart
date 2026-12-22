@@ -1,0 +1,502 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Pesanan Sarung Mobil",
+      "description": "Data pesanan cover mobil siap kirim pelanggan PT Nusacart Asri Niaga.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32,
+          "pattern": "^NSC-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "description": "Kode referensi unik pesanan Nuscart."
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID pemilik pesanan dari Firebase Auth."
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID produk cover mobil dari katalog."
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Nama seri cover mobil."
+        },
+        "carBrand": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Merek kendaraan."
+        },
+        "carModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Tipe atau model kendaraan."
+        },
+        "carYear": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "description": "Tahun keluaran kendaraan."
+        },
+        "material": {
+          "type": "string",
+          "enum": ["Polyester Standar", "Polyester Premium", "Taslan", "Polyester"],
+          "description": "Pilihan varian bahan baku (Polyester Standar, Polyester Premium, atau Taslan)."
+        },
+        "color": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Warna baku sesuai varian bahan yang dipilih."
+        },
+        "addOns": {
+          "type": "array",
+          "description": "Daftar aksesori tambahan maksimal 5 item."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Jumlah unit cover yang dipesan (1-20)."
+        },
+        "totalPrice": {
+          "type": "number",
+          "description": "Total harga estimasi pesanan dalam Rupiah."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nama lengkap pemesan."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]{8,25}$",
+          "description": "Nomor WhatsApp aktif pemesan."
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Alamat pengiriman lengkap."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Catatan khusus dimensi, antena, atau bodykit."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Menunggu Pembayaran",
+            "Menunggu Verifikasi",
+            "Sedang Diproses",
+            "Dikirim",
+            "Selesai",
+            "Bukti Ditolak",
+            "Kedaluwarsa",
+            "Menunggu Konfirmasi",
+            "Sedang Dikemas",
+            "Quality Control"
+          ],
+          "description": "Status pembayaran, verifikasi, pengemasan, dan pengiriman pesanan."
+        },
+        "items": {
+          "type": "array",
+          "description": "Daftar snapshot item keranjang (maksimal 20 item)."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal harga seluruh produk sebelum ongkir."
+        },
+        "shippingProvince": { "type": "string", "maxLength": 60 },
+        "shippingCity": { "type": "string", "maxLength": 80 },
+        "shippingDistrict": { "type": "string", "maxLength": 80 },
+        "shippingPostalCode": { "type": "string", "maxLength": 12 },
+        "shippingZone": { "type": "string", "maxLength": 60 },
+        "shippingCourier": { "type": "string", "enum": ["J&T", "JNE"] },
+        "shippingWeightKg": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["unselected", "qris", "bank"] },
+        "paymentProofUrl": { "type": "string", "maxLength": 120000 },
+        "paymentProofName": { "type": "string", "maxLength": 120 },
+        "paymentSubmittedAt": { "type": "string", "maxLength": 40 },
+        "paymentDeadlineIso": { "type": "string", "maxLength": 40 },
+        "trackingNumber": { "type": "string", "maxLength": 60 },
+        "rejectionReason": { "type": "string", "maxLength": 240 },
+        "accessToken": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan pesanan di server."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir di server."
+        }
+      },
+      "required": [
+        "orderCode",
+        "userId",
+        "productId",
+        "productName",
+        "carBrand",
+        "carModel",
+        "carYear",
+        "material",
+        "color",
+        "addOns",
+        "quantity",
+        "totalPrice",
+        "customerName",
+        "customerPhone",
+        "shippingAddress",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Produk Katalog Cover Mobil",
+      "description": "Data produk cover mobil dan status stok yang dikelola admin Nuscart.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "subjudul": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "kategoriBodi": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "bahan": {
+          "type": "string",
+          "enum": ["Polyester Standar", "Polyester Premium", "Taslan", "Polyester"]
+        },
+        "hargaDasar": {
+          "type": "number"
+        },
+        "hargaPolyesterStandar": {
+          "type": "number"
+        },
+        "hargaPolyesterPremium": {
+          "type": "number"
+        },
+        "hargaTaslan": {
+          "type": "number"
+        },
+        "hargaCoretPolyesterStandar": {
+          "type": "number",
+          "description": "Harga coret opsional varian Polyester Standar (0 = tanpa harga coret)."
+        },
+        "hargaCoretPolyesterPremium": {
+          "type": "number",
+          "description": "Harga coret opsional varian Polyester Premium (0 = tanpa harga coret)."
+        },
+        "hargaCoretTaslan": {
+          "type": "number",
+          "description": "Harga coret opsional varian Taslan (0 = tanpa harga coret)."
+        },
+        "hargaPolyester": {
+          "type": "number"
+        },
+        "ratingAntiAir": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "ratingUV": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "labelStok": {
+          "type": "string",
+          "enum": ["Siap Kirim", "Stok Terbatas", "Habis", "Arsip"]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "popularitas": {
+          "type": "integer"
+        },
+        "merekCocok": {
+          "type": "array"
+        },
+        "contohMobil": {
+          "type": "array"
+        },
+        "fiturUtama": {
+          "type": "array"
+        },
+        "gambar": {
+          "type": "string",
+          "maxLength": 80000
+        },
+        "galeriGambar": {
+          "type": "array",
+          "description": "Maksimal 5 URL foto detail produk lainnya."
+        },
+        "deskripsi": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "nama",
+        "subjudul",
+        "kategoriBodi",
+        "bahan",
+        "hargaDasar",
+        "hargaTaslan",
+        "hargaPolyester",
+        "ratingAntiAir",
+        "ratingUV",
+        "labelStok",
+        "featured",
+        "popularitas",
+        "merekCocok",
+        "contohMobil",
+        "fiturUtama",
+        "gambar",
+        "deskripsi",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "Pengaturan Website Nuscart",
+      "description": "Identitas merek, logo header/footer, favicon, metadata SEO, dan kontak perusahaan.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "domain": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "faviconUrl": { "type": "string", "maxLength": 80000 },
+        "headerLogoUrl": { "type": "string", "maxLength": 80000 },
+        "headerLogoMode": { "type": "string", "enum": ["text", "image", "both"] },
+        "footerLogoUrl": { "type": "string", "maxLength": 80000 },
+        "footerDescription": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "homeTitle": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "homeMetaDescription": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "catalogTitle": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "catalogMetaDescription": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "articlesTitle": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "articlesMetaDescription": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "ogImageUrl": { "type": "string", "maxLength": 80000 },
+        "keywords": { "type": "string", "maxLength": 300 },
+        "whatsappDisplay": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "whatsappIntl": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "hours": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "qrisImageUrl": { "type": "string", "maxLength": 120000 },
+        "qrisMerchantName": { "type": "string", "maxLength": 100 },
+        "bankName": { "type": "string", "maxLength": 60 },
+        "bankAccountNumber": { "type": "string", "maxLength": 40 },
+        "bankAccountHolder": { "type": "string", "maxLength": 100 },
+        "bankName2": { "type": "string", "maxLength": 60 },
+        "bankAccountNumber2": { "type": "string", "maxLength": 40 },
+        "bankAccountHolder2": { "type": "string", "maxLength": 100 },
+        "paymentInstructionsNote": { "type": "string", "maxLength": 300 },
+        "shippingOrigin": { "type": "string", "maxLength": 120 },
+        "weightPolyesterStandar": { "type": "number" },
+        "weightPolyesterPremium": { "type": "number" },
+        "weightTaslan": { "type": "number" },
+        "shippingRates": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "companyName",
+        "domain",
+        "tagline",
+        "faviconUrl",
+        "headerLogoUrl",
+        "headerLogoMode",
+        "footerLogoUrl",
+        "footerDescription",
+        "homeTitle",
+        "homeMetaDescription",
+        "catalogTitle",
+        "catalogMetaDescription",
+        "articlesTitle",
+        "articlesMetaDescription",
+        "ogImageUrl",
+        "keywords",
+        "whatsappDisplay",
+        "whatsappIntl",
+        "email",
+        "address",
+        "hours",
+        "updatedAt"
+      ]
+    },
+    "Article": {
+      "title": "Artikel SEO Nuscart",
+      "description": "Artikel panduan dan edukasi cover mobil untuk optimasi mesin pencari.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 4, "maxLength": 140 },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 12000 },
+        "category": {
+          "type": "string",
+          "enum": ["Panduan Cover", "Perawatan Mobil", "Perbandingan Bahan", "Tips Berkendara"]
+        },
+        "coverImage": { "type": "string", "maxLength": 80000 },
+        "author": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "readMinutes": { "type": "integer" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "seoKeywords": { "type": "string", "maxLength": 250 },
+        "status": { "type": "string", "enum": ["Draft", "Terbit"] },
+        "publishedAt": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "title",
+        "excerpt",
+        "content",
+        "category",
+        "coverImage",
+        "author",
+        "readMinutes",
+        "seoTitle",
+        "seoDescription",
+        "seoKeywords",
+        "status",
+        "publishedAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Kategori Merek & Tipe Bodi Mobil",
+      "description": "Kategori merek mobil atau tipe bodi lengkap dengan ikon kustom yang dikelola admin Nuscart.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["brand", "body"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "subtitle": { "type": "string", "maxLength": 100 },
+        "examples": { "type": "string", "maxLength": 300 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "secondaryColor": { "type": "string", "maxLength": 20 },
+        "iconType": { "type": "string", "enum": ["preset", "custom"] },
+        "iconPreset": { "type": "string", "maxLength": 30 },
+        "iconUrl": { "type": "string", "maxLength": 60000 },
+        "sortOrder": { "type": "integer" },
+        "isDeleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "kind",
+        "name",
+        "code",
+        "subtitle",
+        "examples",
+        "accentColor",
+        "secondaryColor",
+        "iconType",
+        "iconPreset",
+        "iconUrl",
+        "sortOrder",
+        "isDeleted",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin Nuscart",
+      "description": "Daftar UID administrator resmi PT Nusacart Asri Niaga.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Menyimpan data pesanan sarung mobil per pelanggan dengan isolasi pemilik dan admin."
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Menyimpan katalog produk dan pembaruan stok/harga oleh admin Nuscart."
+    },
+    "/categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/entities/Category"
+      },
+      "description": "Menyimpan kategori merek dan tipe bodi mobil beserta ikon yang dikelola admin Nuscart."
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SiteSettings"
+      },
+      "description": "Menyimpan pengaturan tampilan website, logo, favicon, SEO, dan kontak perusahaan."
+    },
+    "/articles/{articleId}": {
+      "schema": {
+        "$ref": "#/entities/Article"
+      },
+      "description": "Menyimpan artikel blog dan panduan SEO Nuscart."
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/Admin"
+      },
+      "description": "Menyimpan hak akses admin yang terkunci."
+    }
+  }
+}

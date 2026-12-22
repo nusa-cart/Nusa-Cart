@@ -1,0 +1,601 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'nusacart@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isGuestCapabilityId(id) {
+      return id.matches('^NSC-[0-9]{4}-[A-Z0-9]{4,8}_[a-zA-Z0-9]{16,32}$');
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderCode', 'userId', 'productId', 'productName',
+          'carBrand', 'carModel', 'carYear', 'material', 'color',
+          'addOns', 'quantity', 'totalPrice',
+          'customerName', 'customerPhone', 'shippingAddress', 'notes',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderCode', 'userId', 'productId', 'productName',
+          'carBrand', 'carModel', 'carYear', 'material', 'color',
+          'addOns', 'quantity', 'totalPrice',
+          'customerName', 'customerPhone', 'shippingAddress', 'notes',
+          'status', 'createdAt', 'updatedAt',
+          'items', 'subtotal',
+          'shippingProvince', 'shippingCity', 'shippingDistrict', 'shippingPostalCode',
+          'shippingZone', 'shippingCourier', 'shippingWeightKg', 'shippingCost',
+          'paymentMethod', 'paymentProofUrl', 'paymentProofName',
+          'paymentSubmittedAt', 'paymentDeadlineIso',
+          'trackingNumber', 'rejectionReason', 'accessToken'
+        ])
+        && data.orderCode is string
+        && data.orderCode.size() >= 8
+        && data.orderCode.size() <= 32
+        && data.orderCode.matches('^NSC-[0-9]{4}-[A-Z0-9]{4,8}$')
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.productId is string
+        && isValidId(data.productId)
+        && data.productName is string
+        && data.productName.size() >= 2
+        && data.productName.size() <= 120
+        && data.carBrand is string
+        && data.carBrand.size() >= 2
+        && data.carBrand.size() <= 50
+        && data.carModel is string
+        && data.carModel.size() >= 1
+        && data.carModel.size() <= 80
+        && data.carYear is string
+        && data.carYear.size() >= 2
+        && data.carYear.size() <= 20
+        && data.material in ['Polyester Standar', 'Polyester Premium', 'Taslan', 'Polyester']
+        && data.color is string
+        && data.color.size() >= 2
+        && data.color.size() <= 60
+        && data.addOns is list
+        && data.addOns.size() <= 5
+        && (data.addOns.size() == 0 || data.addOns[0] is string)
+        && data.quantity is int
+        && data.quantity >= 1
+        && data.quantity <= 50
+        && data.totalPrice is number
+        && data.totalPrice >= 50000
+        && data.totalPrice <= 150000000
+        && data.customerName is string
+        && data.customerName.size() >= 2
+        && data.customerName.size() <= 100
+        && data.customerPhone is string
+        && data.customerPhone.size() >= 8
+        && data.customerPhone.size() <= 25
+        && data.customerPhone.matches('^[0-9+\\-\\s]{8,25}$')
+        && data.shippingAddress is string
+        && data.shippingAddress.size() >= 5
+        && data.shippingAddress.size() <= 300
+        && data.notes is string
+        && data.notes.size() <= 300
+        && data.status in [
+          'Menunggu Pembayaran',
+          'Menunggu Verifikasi',
+          'Sedang Diproses',
+          'Dikirim',
+          'Selesai',
+          'Bukti Ditolak',
+          'Kedaluwarsa',
+          'Menunggu Konfirmasi',
+          'Sedang Dikemas',
+          'Quality Control'
+        ]
+        && (!('items' in data) || (
+          data.items is list
+          && data.items.size() <= 20
+          && (data.items.size() == 0 || data.items[0] is map)
+        ))
+        && (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 150000000))
+        && (!('shippingProvince' in data) || (data.shippingProvince is string && data.shippingProvince.size() <= 60))
+        && (!('shippingCity' in data) || (data.shippingCity is string && data.shippingCity.size() <= 80))
+        && (!('shippingDistrict' in data) || (data.shippingDistrict is string && data.shippingDistrict.size() <= 80))
+        && (!('shippingPostalCode' in data) || (data.shippingPostalCode is string && data.shippingPostalCode.size() <= 12))
+        && (!('shippingZone' in data) || (data.shippingZone is string && data.shippingZone.size() <= 60))
+        && (!('shippingCourier' in data) || data.shippingCourier in ['J&T', 'JNE'])
+        && (!('shippingWeightKg' in data) || (data.shippingWeightKg is number && data.shippingWeightKg >= 0 && data.shippingWeightKg <= 200))
+        && (!('shippingCost' in data) || (data.shippingCost is number && data.shippingCost >= 0 && data.shippingCost <= 10000000))
+        && (!('paymentMethod' in data) || data.paymentMethod in ['unselected', 'qris', 'bank'])
+        && (!('paymentProofUrl' in data) || (data.paymentProofUrl is string && data.paymentProofUrl.size() <= 120000))
+        && (!('paymentProofName' in data) || (data.paymentProofName is string && data.paymentProofName.size() <= 120))
+        && (!('paymentSubmittedAt' in data) || (data.paymentSubmittedAt is string && data.paymentSubmittedAt.size() <= 40))
+        && (!('paymentDeadlineIso' in data) || (data.paymentDeadlineIso is string && data.paymentDeadlineIso.size() <= 40))
+        && (!('trackingNumber' in data) || (data.trackingNumber is string && data.trackingNumber.size() <= 60))
+        && (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 240))
+        && (!('accessToken' in data) || (data.accessToken is string && data.accessToken.size() <= 64 && data.accessToken.matches('^[a-zA-Z0-9]*$')))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'slug', 'nama', 'subjudul', 'kategoriBodi', 'bahan',
+          'hargaDasar', 'hargaTaslan', 'hargaPolyester',
+          'ratingAntiAir', 'ratingUV', 'labelStok', 'featured',
+          'popularitas', 'merekCocok', 'contohMobil', 'fiturUtama',
+          'gambar', 'deskripsi', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'slug', 'nama', 'subjudul', 'kategoriBodi', 'bahan',
+          'hargaDasar', 'hargaPolyesterStandar', 'hargaPolyesterPremium',
+          'hargaTaslan', 'hargaPolyester',
+          'hargaCoretPolyesterStandar', 'hargaCoretPolyesterPremium', 'hargaCoretTaslan',
+          'ratingAntiAir', 'ratingUV', 'labelStok', 'featured',
+          'popularitas', 'merekCocok', 'contohMobil', 'fiturUtama',
+          'gambar', 'galeriGambar', 'deskripsi', 'updatedAt'
+        ])
+        && data.slug is string
+        && data.slug.size() >= 2
+        && data.slug.size() <= 80
+        && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.nama is string
+        && data.nama.size() >= 2
+        && data.nama.size() <= 120
+        && data.subjudul is string
+        && data.subjudul.size() >= 2
+        && data.subjudul.size() <= 160
+        && data.kategoriBodi is string
+        && data.kategoriBodi.size() >= 2
+        && data.kategoriBodi.size() <= 40
+        && data.bahan in ['Polyester Standar', 'Polyester Premium', 'Taslan', 'Polyester']
+        && data.hargaDasar is number
+        && data.hargaDasar >= 50000
+        && data.hargaDasar <= 20000000
+        && (!('hargaPolyesterStandar' in data) || (
+          data.hargaPolyesterStandar is number
+          && data.hargaPolyesterStandar >= 50000
+          && data.hargaPolyesterStandar <= 20000000
+        ))
+        && (!('hargaPolyesterPremium' in data) || (
+          data.hargaPolyesterPremium is number
+          && data.hargaPolyesterPremium >= 50000
+          && data.hargaPolyesterPremium <= 20000000
+        ))
+        && data.hargaTaslan is number
+        && data.hargaTaslan >= 50000
+        && data.hargaTaslan <= 20000000
+        && data.hargaPolyester is number
+        && data.hargaPolyester >= 50000
+        && data.hargaPolyester <= 20000000
+        && (!('hargaCoretPolyesterStandar' in data) || (
+          data.hargaCoretPolyesterStandar is number
+          && data.hargaCoretPolyesterStandar >= 0
+          && data.hargaCoretPolyesterStandar <= 25000000
+        ))
+        && (!('hargaCoretPolyesterPremium' in data) || (
+          data.hargaCoretPolyesterPremium is number
+          && data.hargaCoretPolyesterPremium >= 0
+          && data.hargaCoretPolyesterPremium <= 25000000
+        ))
+        && (!('hargaCoretTaslan' in data) || (
+          data.hargaCoretTaslan is number
+          && data.hargaCoretTaslan >= 0
+          && data.hargaCoretTaslan <= 25000000
+        ))
+        && data.ratingAntiAir is string
+        && data.ratingAntiAir.size() >= 1
+        && data.ratingAntiAir.size() <= 30
+        && data.ratingUV is string
+        && data.ratingUV.size() >= 1
+        && data.ratingUV.size() <= 30
+        && data.labelStok in ['Siap Kirim', 'Stok Terbatas', 'Habis', 'Arsip']
+        && data.featured is bool
+        && data.popularitas is int
+        && data.popularitas >= 0
+        && data.popularitas <= 100
+        && data.merekCocok is list
+        && data.merekCocok.size() <= 20
+        && (data.merekCocok.size() == 0 || data.merekCocok[0] is string)
+        && data.contohMobil is list
+        && data.contohMobil.size() <= 20
+        && (data.contohMobil.size() == 0 || data.contohMobil[0] is string)
+        && data.fiturUtama is list
+        && data.fiturUtama.size() <= 10
+        && (data.fiturUtama.size() == 0 || data.fiturUtama[0] is string)
+        && data.gambar is string
+        && data.gambar.size() >= 5
+        && data.gambar.size() <= 80000
+        && (!('galeriGambar' in data) || (
+          data.galeriGambar is list
+          && data.galeriGambar.size() <= 5
+          && (data.galeriGambar.size() == 0 || (data.galeriGambar[0] is string && data.galeriGambar[0].size() <= 60000))
+        ))
+        && data.deskripsi is string
+        && data.deskripsi.size() >= 5
+        && data.deskripsi.size() <= 600
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'brandName', 'companyName', 'domain', 'tagline',
+          'faviconUrl', 'headerLogoUrl', 'headerLogoMode', 'footerLogoUrl',
+          'footerDescription', 'homeTitle', 'homeMetaDescription',
+          'catalogTitle', 'catalogMetaDescription', 'articlesTitle',
+          'articlesMetaDescription', 'ogImageUrl', 'keywords',
+          'whatsappDisplay', 'whatsappIntl', 'email', 'address', 'hours',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'brandName', 'companyName', 'domain', 'tagline',
+          'faviconUrl', 'headerLogoUrl', 'headerLogoMode', 'footerLogoUrl',
+          'footerDescription', 'homeTitle', 'homeMetaDescription',
+          'catalogTitle', 'catalogMetaDescription', 'articlesTitle',
+          'articlesMetaDescription', 'ogImageUrl', 'keywords',
+          'whatsappDisplay', 'whatsappIntl', 'email', 'address', 'hours',
+          'qrisImageUrl', 'qrisMerchantName',
+          'bankName', 'bankAccountNumber', 'bankAccountHolder',
+          'bankName2', 'bankAccountNumber2', 'bankAccountHolder2',
+          'paymentInstructionsNote', 'shippingOrigin',
+          'weightPolyesterStandar', 'weightPolyesterPremium', 'weightTaslan',
+          'shippingRates',
+          'updatedAt'
+        ])
+        && data.brandName is string
+        && data.brandName.size() >= 2
+        && data.brandName.size() <= 60
+        && data.companyName is string
+        && data.companyName.size() >= 2
+        && data.companyName.size() <= 100
+        && data.domain is string
+        && data.domain.size() >= 2
+        && data.domain.size() <= 80
+        && data.tagline is string
+        && data.tagline.size() <= 160
+        && data.faviconUrl is string
+        && data.faviconUrl.size() <= 80000
+        && data.headerLogoUrl is string
+        && data.headerLogoUrl.size() <= 80000
+        && data.headerLogoMode in ['text', 'image', 'both']
+        && data.footerLogoUrl is string
+        && data.footerLogoUrl.size() <= 80000
+        && data.footerDescription is string
+        && data.footerDescription.size() >= 10
+        && data.footerDescription.size() <= 400
+        && data.homeTitle is string
+        && data.homeTitle.size() >= 5
+        && data.homeTitle.size() <= 120
+        && data.homeMetaDescription is string
+        && data.homeMetaDescription.size() >= 10
+        && data.homeMetaDescription.size() <= 300
+        && data.catalogTitle is string
+        && data.catalogTitle.size() >= 5
+        && data.catalogTitle.size() <= 120
+        && data.catalogMetaDescription is string
+        && data.catalogMetaDescription.size() >= 10
+        && data.catalogMetaDescription.size() <= 300
+        && data.articlesTitle is string
+        && data.articlesTitle.size() >= 5
+        && data.articlesTitle.size() <= 120
+        && data.articlesMetaDescription is string
+        && data.articlesMetaDescription.size() >= 10
+        && data.articlesMetaDescription.size() <= 300
+        && data.ogImageUrl is string
+        && data.ogImageUrl.size() <= 80000
+        && data.keywords is string
+        && data.keywords.size() <= 300
+        && data.whatsappDisplay is string
+        && data.whatsappDisplay.size() >= 8
+        && data.whatsappDisplay.size() <= 30
+        && data.whatsappIntl is string
+        && data.whatsappIntl.size() >= 8
+        && data.whatsappIntl.size() <= 25
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 120
+        && data.address is string
+        && data.address.size() >= 5
+        && data.address.size() <= 300
+        && data.hours is string
+        && data.hours.size() >= 2
+        && data.hours.size() <= 100
+        && (!('qrisImageUrl' in data) || (data.qrisImageUrl is string && data.qrisImageUrl.size() <= 120000))
+        && (!('qrisMerchantName' in data) || (data.qrisMerchantName is string && data.qrisMerchantName.size() <= 100))
+        && (!('bankName' in data) || (data.bankName is string && data.bankName.size() <= 60))
+        && (!('bankAccountNumber' in data) || (data.bankAccountNumber is string && data.bankAccountNumber.size() <= 40))
+        && (!('bankAccountHolder' in data) || (data.bankAccountHolder is string && data.bankAccountHolder.size() <= 100))
+        && (!('bankName2' in data) || (data.bankName2 is string && data.bankName2.size() <= 60))
+        && (!('bankAccountNumber2' in data) || (data.bankAccountNumber2 is string && data.bankAccountNumber2.size() <= 40))
+        && (!('bankAccountHolder2' in data) || (data.bankAccountHolder2 is string && data.bankAccountHolder2.size() <= 100))
+        && (!('paymentInstructionsNote' in data) || (data.paymentInstructionsNote is string && data.paymentInstructionsNote.size() <= 300))
+        && (!('shippingOrigin' in data) || (data.shippingOrigin is string && data.shippingOrigin.size() <= 120))
+        && (!('weightPolyesterStandar' in data) || (data.weightPolyesterStandar is number && data.weightPolyesterStandar >= 0.2 && data.weightPolyesterStandar <= 20))
+        && (!('weightPolyesterPremium' in data) || (data.weightPolyesterPremium is number && data.weightPolyesterPremium >= 0.2 && data.weightPolyesterPremium <= 20))
+        && (!('weightTaslan' in data) || (data.weightTaslan is number && data.weightTaslan >= 0.2 && data.weightTaslan <= 20))
+        && (!('shippingRates' in data) || (
+          data.shippingRates is list
+          && data.shippingRates.size() <= 15
+          && (data.shippingRates.size() == 0 || data.shippingRates[0] is map)
+        ))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasAll([
+          'slug', 'title', 'excerpt', 'content', 'category',
+          'coverImage', 'author', 'readMinutes', 'seoTitle',
+          'seoDescription', 'seoKeywords', 'status', 'publishedAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'slug', 'title', 'excerpt', 'content', 'category',
+          'coverImage', 'author', 'readMinutes', 'seoTitle',
+          'seoDescription', 'seoKeywords', 'status', 'publishedAt',
+          'updatedAt'
+        ])
+        && data.slug is string
+        && data.slug.size() >= 2
+        && data.slug.size() <= 100
+        && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.title is string
+        && data.title.size() >= 4
+        && data.title.size() <= 140
+        && data.excerpt is string
+        && data.excerpt.size() >= 10
+        && data.excerpt.size() <= 300
+        && data.content is string
+        && data.content.size() >= 20
+        && data.content.size() <= 12000
+        && data.category in ['Panduan Cover', 'Perawatan Mobil', 'Perbandingan Bahan', 'Tips Berkendara']
+        && data.coverImage is string
+        && data.coverImage.size() <= 80000
+        && data.author is string
+        && data.author.size() >= 2
+        && data.author.size() <= 80
+        && data.readMinutes is int
+        && data.readMinutes >= 1
+        && data.readMinutes <= 60
+        && data.seoTitle is string
+        && data.seoTitle.size() <= 120
+        && data.seoDescription is string
+        && data.seoDescription.size() <= 300
+        && data.seoKeywords is string
+        && data.seoKeywords.size() <= 250
+        && data.status in ['Draft', 'Terbit']
+        && data.publishedAt is string
+        && data.publishedAt.size() >= 4
+        && data.publishedAt.size() <= 40
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll([
+          'kind', 'name', 'code', 'subtitle', 'examples',
+          'accentColor', 'secondaryColor', 'iconType', 'iconPreset',
+          'iconUrl', 'sortOrder', 'isDeleted', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'kind', 'name', 'code', 'subtitle', 'examples',
+          'accentColor', 'secondaryColor', 'iconType', 'iconPreset',
+          'iconUrl', 'sortOrder', 'isDeleted', 'updatedAt'
+        ])
+        && data.kind in ['brand', 'body']
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 60
+        && data.code is string
+        && data.code.size() >= 1
+        && data.code.size() <= 30
+        && data.subtitle is string
+        && data.subtitle.size() <= 100
+        && data.examples is string
+        && data.examples.size() <= 300
+        && data.accentColor is string
+        && data.accentColor.size() <= 20
+        && data.secondaryColor is string
+        && data.secondaryColor.size() <= 20
+        && data.iconType in ['preset', 'custom']
+        && data.iconPreset is string
+        && data.iconPreset.size() <= 30
+        && data.iconUrl is string
+        && data.iconUrl.size() <= 60000
+        && data.sortOrder is int
+        && data.sortOrder >= 0
+        && data.sortOrder <= 999
+        && data.isDeleted is bool
+        && data.updatedAt is timestamp;
+    }
+
+    match /admins/{uid} {
+      allow get: if isAdmin() && isValidId(uid);
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if resource.data.labelStok in ['Siap Kirim', 'Stok Terbatas', 'Habis', 'Arsip'] || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'nama', 'subjudul', 'kategoriBodi', 'bahan',
+          'hargaDasar', 'hargaPolyesterStandar', 'hargaPolyesterPremium',
+          'hargaTaslan', 'hargaPolyester',
+          'hargaCoretPolyesterStandar', 'hargaCoretPolyesterPremium', 'hargaCoretTaslan',
+          'ratingAntiAir', 'ratingUV', 'labelStok', 'featured',
+          'popularitas', 'merekCocok', 'contohMobil', 'fiturUtama',
+          'gambar', 'galeriGambar', 'deskripsi', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if resource.data.isDeleted in [false, true] || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'kind', 'name', 'code', 'subtitle', 'examples',
+          'accentColor', 'secondaryColor', 'iconType', 'iconPreset',
+          'iconUrl', 'sortOrder', 'isDeleted', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'site';
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && settingId == 'site'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && settingId == 'site'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandName', 'companyName', 'domain', 'tagline',
+          'faviconUrl', 'headerLogoUrl', 'headerLogoMode', 'footerLogoUrl',
+          'footerDescription', 'homeTitle', 'homeMetaDescription',
+          'catalogTitle', 'catalogMetaDescription', 'articlesTitle',
+          'articlesMetaDescription', 'ogImageUrl', 'keywords',
+          'whatsappDisplay', 'whatsappIntl', 'email', 'address', 'hours',
+          'qrisImageUrl', 'qrisMerchantName',
+          'bankName', 'bankAccountNumber', 'bankAccountHolder',
+          'bankName2', 'bankAccountNumber2', 'bankAccountHolder2',
+          'paymentInstructionsNote', 'shippingOrigin',
+          'weightPolyesterStandar', 'weightPolyesterPremium', 'weightTaslan',
+          'shippingRates',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().status == 'Terbit' || isAdmin());
+      allow list: if resource.data.status == 'Terbit' || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'title', 'excerpt', 'content', 'category',
+          'coverImage', 'author', 'readMinutes', 'seoTitle',
+          'seoDescription', 'seoKeywords', 'status', 'publishedAt',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(articleId);
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        (isVerifiedUser() && (existing().userId == request.auth.uid || isAdmin()))
+        || (existing().userId == 'guest' && isGuestCapabilityId(orderId))
+      );
+
+      allow list: if isVerifiedUser()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().status == 'Menunggu Pembayaran'
+        && incoming().paymentProofUrl == ''
+        && incoming().trackingNumber == ''
+        && incoming().rejectionReason == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isVerifiedUser() && incoming().userId == request.auth.uid)
+          || (!isSignedIn() && incoming().userId == 'guest' && isGuestCapabilityId(orderId))
+        );
+
+      allow update: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().userId == existing().userId
+        && incoming().orderCode == existing().orderCode
+        && incoming().totalPrice == existing().totalPrice
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'notes', 'trackingNumber', 'rejectionReason',
+            'paymentMethod', 'paymentProofUrl', 'paymentProofName',
+            'paymentSubmittedAt', 'updatedAt'
+          ]))
+          || (
+            (
+              (isVerifiedUser() && existing().userId == request.auth.uid)
+              || (
+                existing().userId == 'guest'
+                && isGuestCapabilityId(orderId)
+                && existing().get('accessToken', '').size() >= 16
+                && existing().get('accessToken', '') == incoming().get('accessToken', '')
+              )
+            )
+            && existing().status in ['Menunggu Pembayaran', 'Bukti Ditolak']
+            && (
+              (
+                incoming().status == existing().status
+                && incoming().get('paymentMethod', '') in ['qris', 'bank']
+                && incoming().diff(existing()).affectedKeys().hasOnly(['paymentMethod', 'updatedAt'])
+              )
+              || (
+                incoming().status == 'Menunggu Verifikasi'
+                && incoming().get('paymentMethod', '') in ['qris', 'bank']
+                && incoming().get('paymentProofUrl', '') is string
+                && incoming().get('paymentProofUrl', '').size() >= 10
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'paymentMethod', 'paymentProofUrl', 'paymentProofName',
+                  'paymentSubmittedAt', 'rejectionReason', 'status', 'updatedAt'
+                ])
+              )
+            )
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+  }
+}
