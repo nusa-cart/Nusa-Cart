@@ -184,4 +184,81 @@ Kebanyakan kerusakan lapisan anti-air terjadi bukan karena hujan, melainkan akib
     status: 'Terbit',
     publishedAt: '2026-05-04',
   },
+  {
+    id: 'art-polyester-standar-vs-premium',
+    slug: 'perbandingan-polyester-standar-dan-polyester-premium-cover-mobil',
+    title: 'Perbandingan Polyester Standar vs Polyester Premium: Mana yang Cocok untuk Carport?',
+    excerpt:
+      'Kenali beda lapisan dalam hitam dan putih pada seri Polyester Nuscart agar perlindungan cat mobil harian tetap maksimal sesuai lokasi parkir.',
+    content: `## Dua Pilihan Polyester dengan Karakter Berbeda
+
+Bagi pemilik mobil yang rutin memarkir kendaraan di garasi rumah atau carport berkanopi, bahan Polyester menjadi pilihan favorit karena ringan, ringkas dilipat, dan ramah di kantong. Di Nuscart, seri ini hadir dalam dua varian warna baku yang memudahkan Anda membedakan fungsinya.
+
+## Polyester Standar (Luar Silver · Lapis Dalam Hitam)
+
+Varian ekonomis yang praktis untuk perlindungan harian dari debu halus, cipratan gerimis, dan panas matahari tidak langsung.
+
+- Bobot ringan dan cepat dipasang satu orang
+- Warna luar silver membantu memantulkan panas matahari
+- Lapis dalam hitam tidak mudah terlihat kotor saat sering dilepas-pasang
+- Ideal untuk garasi tertutup atau carport dengan atap penuh
+
+## Polyester Premium (Luar Silver · Lapis Dalam Putih)
+
+Ditingkatkan untuk pemilik mobil yang mengutamakan permukaan bagian dalam lebih lembut dan proteksi ekstra untuk cat berwarna gelap maupun putih.
+
+- Lapis dalam putih halus membantu menjaga pernis cat dari gesekan mikro
+- Efek daun talas lebih baik untuk menghadapi hujan ringan hingga embun pagi
+- Sirkulasi udara tetap terjaga agar bodi tidak lembap saat tertutup lama
+- Cocok untuk carport semi-terbuka yang sesekali terkena tampias hujan
+
+## Mana yang Sebaiknya Dipilih?
+
+Pilih **Polyester Standar** jika mobil selalu terlindung atap garasi dan Anda butuh sarung harian yang praktis. Naikkan ke **Polyester Premium** apabila mobil bercat mengilap atau sering terkena tampias angin dan gerimis di carport.`,
+    category: 'Perbandingan Bahan',
+    coverImage: '/src/assets/images/cover_polyester_hatch_1797215736775.jpg',
+    author: 'Tim Produksi Nuscart',
+    readMinutes: 4,
+    seoTitle: 'Polyester Standar vs Polyester Premium Cover Mobil — Nuscart',
+    seoDescription:
+      'Bandingkan cover mobil Polyester Standar (dalam hitam) dan Polyester Premium (dalam putih) untuk garasi rumah dan carport harian.',
+    seoKeywords: 'polyester standar vs premium, cover mobil silver lapis dalam putih, sarung mobil carport',
+    status: 'Terbit',
+    publishedAt: '2026-12-22',
+  },
+  {
+    id: 'art-persiapan-cover-mobil-musim-hujan',
+    slug: 'checklist-memakai-cover-mobil-saat-musim-hujan-lebat',
+    title: 'Checklist Memilih dan Memakai Cover Mobil Saat Musim Hujan Lebat',
+    excerpt:
+      'Langkah praktis menyiapkan sarung mobil tahan air dan angin kencang selama musim hujan agar bodi kendaraan bebas jamur kaca dan bercak air.',
+    content: `## Tantangan Mobil Terparkir di Musim Hujan
+
+Air hujan yang bercampur debu kota dapat meninggalkan kerak air (*water spot*) dan mempercepat timbulnya jamur pada kaca serta karet lis pintu. Menggunakan sarung mobil tahan air menjadi solusi sederhana selama pemakaiannya tepat.
+
+## Gunakan Varian yang Tepat untuk Area Terbuka
+
+Untuk parkir outdoor tanpa atap, prioritaskan varian **Taslan (Hitam dengan 2 List Merah depan ke belakang)**. Kerapatan seratnya dirancang menahan guyuran hujan lebih baik dibanding kain ringan untuk garasi.
+
+## Checklist Sebelum Menutup Mobil Saat Hujan
+
+1. **Bilas pasir dan lumpur kasar** di sekitar bumper bawah sebelum memasang cover agar tidak menggores pernis saat tertiup angin.
+2. **Tunggu knalpot dan kap mesin dingin** selama 10–15 menit setelah perjalanan pulang.
+3. **Kaitkan pengunci angin di bagian bawah** sehingga sarung tidak mudah terangkat saat hujan disertai angin kencang.
+4. **Keringkan permukaan bagian dalam secara berkala** setelah hujan reda dengan membuka cover sebentar di tempat teduh agar tidak menimbulkan lembap berlebih.
+
+## Pastikan Ukuran Sesuai Tipe Kendaraan
+
+Selalu pilih pola yang sesuai merek dan tipe mobil Anda agar seluruh bagian atap, kaca, hingga bumper tertutup rapi tanpa menyisakan kain berlebih yang menjuntai ke genangan air.`,
+    category: 'Panduan Cover',
+    coverImage: '/src/assets/images/hero_nuscart_garage_1797215739659.jpg',
+    author: 'Tim Pola Nuscart',
+    readMinutes: 4,
+    seoTitle: 'Checklist Memakai Cover Mobil Saat Musim Hujan Lebat — Nuscart',
+    seoDescription:
+      'Panduan aman memilih dan memakai cover mobil Taslan anti air saat musim hujan lebat agar cat dan kaca bebas jamur serta water spot.',
+    seoKeywords: 'cover mobil musim hujan, sarung mobil taslan hitam list merah, tips cover mobil anti air',
+    status: 'Terbit',
+    publishedAt: '2026-12-22',
+  },
 ];
