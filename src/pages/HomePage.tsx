@@ -77,34 +77,42 @@ export const HomePage: React.FC = () => {
           </div>
 
           {categoryTab === 'brands' ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 md:grid-cols-5 sm:gap-4">
               {brandCategories.map((brand) => (
-                <Brand3DCard
+                <div
                   key={brand.id}
-                  brand={brand}
-                  onClick={() =>
-                    navigate(`/katalog?merek=${encodeURIComponent(brand.name)}`)
-                  }
-                />
+                  className="w-[132px] shrink-0 snap-start sm:w-auto sm:shrink"
+                >
+                  <Brand3DCard
+                    brand={brand}
+                    onClick={() =>
+                      navigate(`/katalog?merek=${encodeURIComponent(brand.name)}#produk-katalog`)
+                    }
+                  />
+                </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
               {bodyCategories.map((body) => (
-                <BodyType3DButton
+                <div
                   key={body.docId || body.id}
-                  bodyType={body.id}
-                  label={body.label}
-                  subtitle={`${body.subtitle}${body.examples ? ` · ${body.examples}` : ''}`}
-                  accentColor={body.accentColor}
-                  secondaryColor={body.secondaryColor}
-                  iconType={body.iconType}
-                  iconPreset={body.iconPreset}
-                  iconUrl={body.iconUrl}
-                  onClick={() =>
-                    navigate(`/katalog?bodi=${encodeURIComponent(body.id)}`)
-                  }
-                />
+                  className="w-[260px] shrink-0 snap-start sm:w-auto sm:shrink"
+                >
+                  <BodyType3DButton
+                    bodyType={body.id}
+                    label={body.label}
+                    subtitle={`${body.subtitle}${body.examples ? ` · ${body.examples}` : ''}`}
+                    accentColor={body.accentColor}
+                    secondaryColor={body.secondaryColor}
+                    iconType={body.iconType}
+                    iconPreset={body.iconPreset}
+                    iconUrl={body.iconUrl}
+                    onClick={() =>
+                      navigate(`/katalog?bodi=${encodeURIComponent(body.id)}#produk-katalog`)
+                    }
+                  />
+                </div>
               ))}
             </div>
           )}

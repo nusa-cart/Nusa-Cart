@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowUpDown, MessageCircle, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { Brand3DCard } from '../components/BrandIcon3D';
 import { ProductCard } from '../components/ProductCard';
@@ -25,6 +25,8 @@ function parseVariantParam(raw: string | null): MaterialType | '' {
 
 export const CatalogPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const productsSectionRef = useRef<HTMLElement | null>(null);
   const { products } = useCatalogProducts();
   const { settings, brandCategories, bodyCategories } = useSiteSettings();
 
@@ -45,6 +47,22 @@ export const CatalogPage: React.FC = () => {
     }
     setSearchParams(next, { replace: true });
   };
+
+  const scrollToProducts = () => {
+    const el = productsSectionRef.current;
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  useEffect(() => {
+    if (location.hash === '#produk-katalog') {
+      const timer = window.setTimeout(() => {
+        scrollToProducts();
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.hash, location.search]);
 
   const resetFilters = () => {
     setSearchParams({}, { replace: true });
@@ -149,19 +167,27 @@ export const CatalogPage: React.FC = () => {
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-3">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-5 lg:grid-cols-10 sm:gap-3">
             {brandCategories.map((brand) => {
               const active =
                 selectedBrand.toLowerCase() === brand.name.toLowerCase();
               return (
-                <Brand3DCard
+                <div
                   key={brand.id}
-                  brand={brand}
-                  active={active}
-                  onClick={() =>
-                    updateParam('merek', active ? '' : brand.name)
-                  }
-                />
+                  className="w-[122px] shrink-0 snap-start sm:w-auto sm:shrink"
+                >
+                  <Brand3DCard
+                    brand={brand}
+                    active={active}
+                    onClick={() => {
+                      const nextValue = active ? '' : brand.name;
+                      updateParam('merek', nextValue);
+                      if (nextValue) {
+                        window.requestAnimationFrame(() => scrollToProducts());
+                      }
+                    }}
+                  />
+                </div>
               );
             })}
           </div>
@@ -274,18 +300,49 @@ export const CatalogPage: React.FC = () => {
         </div>
 
         {/* Product Grid or Empty State */}
-        {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
-            {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                activeVariant={selectedVariant || undefined}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="bg-white border border-slate-200 rounded-xl p-10 text-center max-w-xl mx-auto space-y-4">
+        <section
+          id="produk-katalog"
+          ref={productsSectionRef}
+          aria-label="Daftar produk cover mobil"
+          className="scroll-mt-24 space-y-4"
+        >
+          {(selectedBrand || selectedBody) && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <span>
+                Menampilkan <strong className="text-slate-900 tabular-nums">{filteredProducts.length}</strong> produk
+                {selectedBrand ? (
+                  <>
+                    {' '}untuk merek <strong className="text-blue-700">{selectedBrand}</strong>
+                  </>
+                ) : null}
+                {selectedBody ? (
+                  <>
+                    {' '}tipe bodi <strong className="text-blue-700">{selectedBody}</strong>
+                  </>
+                ) : null}
+              </span>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="font-semibold text-blue-700 hover:underline"
+              >
+                Tampilkan semua
+              </button>
+            </div>
+          )}
+
+          {filteredProducts.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+              {filteredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  activeVariant={selectedVariant || undefined}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white border border-slate-200 rounded-xl p-10 text-center max-w-xl mx-auto space-y-4">
             <h2 className="font-display text-lg font-semibold text-slate-900">
               Pencarian tidak cocok dengan seri standar
             </h2>
@@ -310,8 +367,9 @@ export const CatalogPage: React.FC = () => {
                 Tanya Ukuran Custom ke WhatsApp
               </a>
             </div>
-          </div>
-        )}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

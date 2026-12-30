@@ -23,9 +23,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   catalogTitle: 'Katalog Cover Mobil Siap Kirim Semua Merek — Nuscart',
   catalogMetaDescription:
     'Jelajahi katalog lengkap cover mobil Taslan & Polyester siap kirim untuk Toyota, Honda, Daihatsu, BYD, Hyundai, Wuling, dan merek lainnya.',
-  articlesTitle: 'Artikel & Panduan Perawatan Cover Mobil — Nuscart',
+  articlesTitle: 'Artikel Otomotif & Perawatan Mobil — Nuscart',
   articlesMetaDescription:
-    'Panduan lengkap memilih bahan cover mobil Taslan vs Polyester, tips parkir outdoor, dan cara merawat sarung mobil anti air.',
+    'Artikel seputar otomotif, tips perawatan kendaraan harian, perlindungan cat mobil, dan cara memilih cover mobil siap kirim untuk iklim tropis.',
   ogImageUrl: '/src/assets/images/hero_nuscart_garage_1797215739659.jpg',
   keywords:
     'cover mobil siap kirim, sarung mobil taslan, cover mobil polyester anti air, selimut mobil uv protection, nuscart',

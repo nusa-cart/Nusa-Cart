@@ -421,22 +421,22 @@ export const AdminSettingsPanel: React.FC<AdminSettingsPanelProps> = ({
               {/* Header Preview */}
               <div>
                 <div className="text-xs text-slate-500 mb-1.5">Tampilan Logo di Header</div>
-                <div className="border border-slate-200 rounded-lg px-4 h-14 flex items-center justify-between bg-white">
-                  <div className="flex items-center gap-2.5">
+                <div className="border border-slate-200 rounded-lg px-4 h-[72px] flex items-center justify-between gap-3 bg-white">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     {form.headerLogoUrl && form.headerLogoMode !== 'text' && (
                       <img
                         src={form.headerLogoUrl}
                         alt={form.brandName}
-                        className="h-8 w-auto object-contain"
+                        className="h-11 sm:h-12 w-auto max-w-[200px] object-contain shrink-0"
                       />
                     )}
                     {(form.headerLogoMode !== 'image' || !form.headerLogoUrl) && (
-                      <span className="font-display text-lg font-bold text-slate-900">
+                      <span className="font-display text-xl sm:text-2xl font-bold text-slate-900 truncate">
                         {form.brandName}
                       </span>
                     )}
                   </div>
-                  <span className="text-xs text-slate-400">Beranda · Katalog · Artikel</span>
+                  <span className="text-xs text-slate-400 shrink-0 hidden sm:inline">Beranda · Katalog · Artikel</span>
                 </div>
               </div>
 
@@ -448,10 +448,10 @@ export const AdminSettingsPanel: React.FC<AdminSettingsPanelProps> = ({
                     <img
                       src={form.footerLogoUrl}
                       alt={form.brandName}
-                      className="h-8 w-auto object-contain"
+                      className="h-12 sm:h-14 w-auto max-w-[260px] object-contain"
                     />
                   ) : (
-                    <div className="font-display text-lg font-bold text-white">
+                    <div className="font-display text-2xl sm:text-[26px] font-bold text-white">
                       {form.brandName}
                     </div>
                   )}

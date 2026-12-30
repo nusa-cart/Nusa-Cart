@@ -42,18 +42,18 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       {/* Three-Zone Single-Row Top Navigation Contract */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] sm:h-20 lg:h-[84px] flex items-center justify-between gap-3 sm:gap-4 lg:gap-8">
           {/* Zone 1: Brand Wordmark / Logo */}
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+            className="inline-flex items-center gap-2.5 sm:gap-3 font-display text-2xl sm:text-[26px] lg:text-3xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
           >
             {settings.headerLogoUrl && settings.headerLogoMode !== 'text' && (
               <img
                 src={settings.headerLogoUrl}
                 alt={settings.brandName}
                 referrerPolicy="no-referrer"
-                className="h-8 w-auto object-contain shrink-0"
+                className="h-11 sm:h-12 lg:h-14 w-auto max-w-[165px] sm:max-w-[190px] lg:max-w-[260px] object-contain shrink-0"
               />
             )}
             {(settings.headerLogoMode !== 'image' || !settings.headerLogoUrl) && (
@@ -64,7 +64,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           {/* Zone 2: 5 clean single-line navigation links */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-slate-600"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -101,7 +101,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
             <Link
               to="/pesanan"
-              className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="hidden md:inline-flex items-center justify-center px-3 lg:px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             >
               Pesanan Saya
             </Link>
@@ -169,10 +169,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   src={settings.footerLogoUrl}
                   alt={settings.brandName}
                   referrerPolicy="no-referrer"
-                  className="h-9 w-auto object-contain"
+                  className="h-12 sm:h-14 lg:h-16 w-auto max-w-[240px] sm:max-w-[280px] lg:max-w-[320px] object-contain"
                 />
               ) : (
-                <div className="font-display text-xl font-bold text-white tracking-tight">
+                <div className="font-display text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight">
                   {settings.brandName}
                 </div>
               )}
@@ -201,7 +201,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </li>
                 <li>
                   <Link to="/artikel" className="hover:text-white transition-colors">
-                    Artikel &amp; Panduan SEO
+                    Artikel &amp; Tips Otomotif
                   </Link>
                 </li>
                 <li>
@@ -256,9 +256,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
           <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
             <p>
-              &copy; {new Date().getFullYear()} {settings.companyName}. Seluruh hak cipta dilindungi.
+              &copy; {new Date().getFullYear()} {settings.domain} · Seluruh hak cipta dilindungi.
             </p>
-            <p>{settings.domain} · Cikarang Barat, Kabupaten Bekasi</p>
+            <p>{settings.companyName}.</p>
           </div>
         </div>
       </footer>

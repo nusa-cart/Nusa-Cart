@@ -24,7 +24,7 @@ export const Brand3DCard: React.FC<Brand3DCardProps> = ({
     <button
       type="button"
       onClick={onClick}
-      className={`group icon-3d-stage flex flex-col items-center text-center p-3.5 rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-blue-700 ${
+      className={`group icon-3d-stage w-full h-full flex flex-col items-center text-center p-3.5 rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-blue-700 ${
         active
           ? 'bg-blue-50/70 border-blue-600'
           : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
@@ -237,7 +237,7 @@ export const BodyType3DButton: React.FC<BodyType3DButtonProps> = ({
     <button
       type="button"
       onClick={onClick}
-      className={`group icon-3d-stage flex items-center gap-4 p-3.5 rounded-xl border text-left transition-colors focus-visible:outline-2 focus-visible:outline-blue-700 ${
+      className={`group icon-3d-stage w-full h-full flex items-center gap-4 p-3.5 rounded-xl border text-left transition-colors focus-visible:outline-2 focus-visible:outline-blue-700 ${
         active
           ? 'bg-blue-50/80 border-blue-600'
           : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/70'

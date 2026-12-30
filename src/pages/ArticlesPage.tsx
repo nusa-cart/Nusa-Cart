@@ -41,13 +41,13 @@ export const ArticlesPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="max-w-3xl space-y-2.5">
           <p className="text-xs font-semibold text-blue-700">
-            Edukasi &amp; Panduan SEO · {settings.domain}
+            Otomotif &amp; Perawatan Mobil · {settings.domain}
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
-            Artikel &amp; Panduan Cover Mobil
+            Artikel Otomotif &amp; Perawatan Mobil
           </h1>
           <p className="text-base text-slate-600 leading-relaxed">
-            Tips memilih bahan Taslan dan Polyester, panduan ukuran sesuai tipe bodi kendaraan, serta perawatan cat mobil harian di iklim tropis.
+            Seputar dunia otomotif, tips perawatan kendaraan harian, perlindungan cat mobil di iklim tropis, serta cara merawat dan memilih cover mobil.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export const ArticlesPage: React.FC = () => {
               type="search"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Cari artikel (Taslan, Polyester, parkir outdoor)..."
+              placeholder="Cari artikel (perawatan cat, parkir outdoor, Taslan)..."
               aria-label="Cari artikel"
               className="w-full h-11 pl-10 pr-4 rounded-lg border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-700"
             />
