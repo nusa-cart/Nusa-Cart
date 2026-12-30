@@ -12,6 +12,7 @@ interface LayoutProps {
 const NAV_ITEMS = [
   { to: '/', label: 'Beranda' },
   { to: '/katalog', label: 'Katalog' },
+  { to: '/cara-pesan', label: 'Cara Pesan' },
   { to: '/artikel', label: 'Artikel' },
   { to: '/tentang', label: 'Tentang' },
   { to: '/kontak', label: 'Kontak' },
@@ -61,10 +62,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             )}
           </Link>
 
-          {/* Zone 2: 5 clean single-line navigation links */}
+          {/* Zone 2: 6 clean single-line navigation links */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-3 lg:gap-6 text-[13px] lg:text-sm font-medium text-slate-600"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -101,7 +102,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
             <Link
               to="/pesanan"
-              className="hidden md:inline-flex items-center justify-center px-3 lg:px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="hidden md:inline-flex items-center justify-center px-3 lg:px-4 py-2 text-[13px] lg:text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             >
               Pesanan Saya
             </Link>
