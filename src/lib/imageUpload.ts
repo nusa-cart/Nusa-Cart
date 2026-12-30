@@ -1,9 +1,32 @@
+import { auth } from './firebase';
+
+export type AdminR2Folder = 'products' | 'categories' | 'articles' | 'settings';
+
 export interface CompressImageOptions {
   maxWidth: number;
   maxHeight: number;
   mimeType?: 'image/png' | 'image/webp' | 'image/jpeg';
   quality?: number;
   maxLength?: number;
+}
+
+export interface AdminUploadResult {
+  url: string;
+  source: 'r2' | 'local';
+}
+
+const R2_SUPPORTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const R2_MAX_BYTES = 5 * 1024 * 1024;
+
+function isSafeReturnedMediaUrl(url: string): boolean {
+  const trimmed = url.trim();
+  if (trimmed.startsWith('/api/media/')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
 }
 
 export function compressImageFile(
@@ -82,4 +105,48 @@ export function compressImageFile(
     };
     reader.readAsDataURL(file);
   });
+}
+
+/**
+ * Upload admin image directly to Cloudflare R2 (/api/media/upload) when running
+ * on Cloudflare with an active admin session. Falls back to compressed base64
+ * data URL in AI Studio preview mode or for non-R2 formats (SVG/ICO).
+ */
+export async function uploadAdminImageWithFallback(
+  file: File,
+  folder: AdminR2Folder,
+  fallbackOptions: CompressImageOptions
+): Promise<AdminUploadResult> {
+  if (!file.type.startsWith('image/')) {
+    throw new Error('Pilih file gambar (PNG, JPG, WebP, atau ICO).');
+  }
+
+  const user = auth.currentUser;
+  if (user && R2_SUPPORTED_TYPES.has(file.type.toLowerCase()) && file.size > 0 && file.size <= R2_MAX_BYTES) {
+    try {
+      const token = await user.getIdToken();
+      if (token) {
+        const form = new FormData();
+        form.append('folder', folder);
+        form.append('file', file);
+        const res = await fetch('/api/media/upload', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+          body: form,
+        });
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('application/json')) {
+          const payload = (await res.json()) as { url?: string };
+          if (payload.url && isSafeReturnedMediaUrl(payload.url)) {
+            return { url: payload.url, source: 'r2' };
+          }
+        }
+      }
+    } catch {
+      // Fall back to compressed inline data URL outside Cloudflare runtime
+    }
+  }
+
+  const dataUrl = await compressImageFile(file, fallbackOptions);
+  return { url: dataUrl, source: 'local' };
 }

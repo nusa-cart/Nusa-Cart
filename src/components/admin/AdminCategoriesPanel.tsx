@@ -17,7 +17,7 @@ import {
   deleteCategoryFromFirestore,
   saveCategoryToFirestore,
 } from '../../lib/firebase';
-import { compressImageFile } from '../../lib/imageUpload';
+import { uploadAdminImageWithFallback } from '../../lib/imageUpload';
 import {
   CategoryIconType,
   CategoryItem,
@@ -121,18 +121,27 @@ export const AdminCategoriesPanel: React.FC<AdminCategoriesPanelProps> = ({
     if (!file || !editingCat) return;
     setUploadingIcon(true);
     try {
-      const dataUrl = await compressImageFile(file, {
+      const result = await uploadAdminImageWithFallback(file, 'categories', {
         maxWidth: 256,
         maxHeight: 256,
         mimeType: 'image/png',
         quality: 0.85,
         maxLength: 56000,
       });
-      setEditingCat({
-        ...editingCat,
-        iconType: 'custom',
-        iconUrl: dataUrl,
-      });
+      setEditingCat((prev) =>
+        prev
+          ? {
+              ...prev,
+              iconType: 'custom',
+              iconUrl: result.url,
+            }
+          : prev
+      );
+      onFeedback(
+        result.source === 'r2'
+          ? 'Ikon kategori berhasil diunggah ke Cloudflare R2 (folder categories).'
+          : 'Ikon kategori siap digunakan (mode pratinjau/inline).'
+      );
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Gagal memproses file ikon kategori.');
     } finally {

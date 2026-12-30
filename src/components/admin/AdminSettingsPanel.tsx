@@ -14,7 +14,7 @@ import {
 import { DEFAULT_SITE_SETTINGS } from '../../data/articlesSeed';
 import { DEFAULT_SHIPPING_ZONES, mergeShippingZones } from '../../data/shipping';
 import { saveSiteSettingsToFirestore } from '../../lib/firebase';
-import { compressImageFile } from '../../lib/imageUpload';
+import { uploadAdminImageWithFallback } from '../../lib/imageUpload';
 import { formatCurrencyIDR } from '../../lib/whatsapp';
 import { HeaderLogoMode, ShippingRateZone, SiteSettings } from '../../types/nuscart';
 
@@ -64,8 +64,13 @@ export const AdminSettingsPanel: React.FC<AdminSettingsPanelProps> = ({
                   maxLength: 112000,
                 }
               : { maxWidth: 420, maxHeight: 120, mimeType: 'image/png' as const, quality: 0.9 };
-      const dataUrl = await compressImageFile(file, dims);
-      setForm((prev) => ({ ...prev, [field]: dataUrl }));
+      const result = await uploadAdminImageWithFallback(file, 'settings', dims);
+      setForm((prev) => ({ ...prev, [field]: result.url }));
+      onFeedback(
+        result.source === 'r2'
+          ? 'Gambar berhasil diunggah ke Cloudflare R2 (folder settings). Klik Simpan Pengaturan untuk menerapkan.'
+          : 'Gambar berhasil dimuat (mode pratinjau/inline). Klik Simpan Pengaturan untuk menerapkan.'
+      );
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Gagal memproses file gambar.');
     } finally {

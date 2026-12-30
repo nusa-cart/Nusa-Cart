@@ -64,7 +64,7 @@ import {
   subscribeAuth,
   updateOrderStatusInFirestore,
 } from '../lib/firebase';
-import { compressImageFile } from '../lib/imageUpload';
+import { uploadAdminImageWithFallback } from '../lib/imageUpload';
 import { formatCurrencyIDR } from '../lib/whatsapp';
 import {
   BodyType,
@@ -407,13 +407,18 @@ export const AdminPage: React.FC = () => {
     if (!file || !editingProduct) return;
     setUploadingProductImg(true);
     try {
-      const dataUrl = await compressImageFile(file, {
+      const result = await uploadAdminImageWithFallback(file, 'products', {
         maxWidth: 720,
         maxHeight: 720,
         mimeType: 'image/webp',
         quality: 0.78,
       });
-      setEditingProduct({ ...editingProduct, gambar: dataUrl });
+      setEditingProduct((prev) => (prev ? { ...prev, gambar: result.url } : prev));
+      setFeedbackMsg(
+        result.source === 'r2'
+          ? 'Foto utama produk berhasil diunggah ke Cloudflare R2 (folder products).'
+          : 'Foto utama produk siap digunakan (mode pratinjau/inline).'
+      );
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Gagal memproses foto produk.');
     } finally {
@@ -429,17 +434,25 @@ export const AdminPage: React.FC = () => {
     if (!file || !editingProduct) return;
     setUploadingProductImg(true);
     try {
-      const dataUrl = await compressImageFile(file, {
+      const result = await uploadAdminImageWithFallback(file, 'products', {
         maxWidth: 680,
         maxHeight: 680,
         mimeType: 'image/webp',
         quality: 0.72,
         maxLength: 56000,
       });
-      const current = getProductGalleryImages(editingProduct);
-      const next = [...current];
-      next[slotIndex] = dataUrl;
-      setEditingProduct({ ...editingProduct, galeriGambar: next.slice(0, 5) });
+      setEditingProduct((prev) => {
+        if (!prev) return prev;
+        const current = getProductGalleryImages(prev);
+        const next = [...current];
+        next[slotIndex] = result.url;
+        return { ...prev, galeriGambar: next.slice(0, 5) };
+      });
+      setFeedbackMsg(
+        result.source === 'r2'
+          ? 'Foto galeri produk berhasil diunggah ke Cloudflare R2 (folder products).'
+          : 'Foto galeri produk siap digunakan (mode pratinjau/inline).'
+      );
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Gagal memproses foto galeri.');
     } finally {

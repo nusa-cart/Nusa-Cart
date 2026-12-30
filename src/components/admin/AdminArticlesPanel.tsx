@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { SEED_ARTICLES } from '../../data/articlesSeed';
 import { deleteArticleFromFirestore, saveArticleToFirestore } from '../../lib/firebase';
-import { compressImageFile } from '../../lib/imageUpload';
+import { uploadAdminImageWithFallback } from '../../lib/imageUpload';
 import { ArticleCategory, ArticleStatus, SeoArticle } from '../../types/nuscart';
 
 const CATEGORY_OPTIONS: ArticleCategory[] = [
@@ -118,13 +118,18 @@ export const AdminArticlesPanel: React.FC<AdminArticlesPanelProps> = ({
     if (!file || !editing) return;
     setUploadingCover(true);
     try {
-      const dataUrl = await compressImageFile(file, {
+      const result = await uploadAdminImageWithFallback(file, 'articles', {
         maxWidth: 960,
         maxHeight: 640,
         mimeType: 'image/webp',
         quality: 0.78,
       });
-      setEditing({ ...editing, coverImage: dataUrl });
+      setEditing((prev) => (prev ? { ...prev, coverImage: result.url } : prev));
+      onFeedback(
+        result.source === 'r2'
+          ? 'Gambar sampul berhasil diunggah ke Cloudflare R2 (folder articles).'
+          : 'Gambar sampul siap digunakan (mode pratinjau/inline).'
+      );
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Gagal memproses gambar sampul.');
     } finally {
