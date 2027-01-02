@@ -223,7 +223,7 @@ export const OrdersPage: React.FC = () => {
     activeTab === 'admin' && isAdmin ? adminOrders : mergedMyOrders;
 
   return (
-    <div className="bg-slate-50 min-h-screen py-10 lg:py-12">
+    <div className="bg-section-sand min-h-screen py-10 lg:py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header & Auth Controls */}
         <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">

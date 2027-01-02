@@ -217,7 +217,7 @@ export const ArticleDetailPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-slate-50 min-h-screen py-8 lg:py-12">
+    <div className="bg-section-pearl min-h-screen py-8 lg:py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

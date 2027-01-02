@@ -261,4 +261,228 @@ Selalu pilih pola yang sesuai merek dan tipe mobil Anda agar seluruh bagian atap
     status: 'Terbit',
     publishedAt: '2026-12-22',
   },
+  {
+    id: 'art-cara-hilangkan-jamur-kaca-mobil',
+    slug: 'cara-menghilangkan-jamur-kaca-dan-water-spot-mobil',
+    title: 'Cara Menghilangkan Jamur Kaca & Water Spot Mobil Tanpa Menggores Permukaan',
+    excerpt:
+      'Panduan praktis membersihkan bercak air dan jamur membandel pada kaca serta bodi mobil dengan bahan aman agar pandangan berkendara tetap jernih saat hujan.',
+    content: `## Penyebab Utama Jamur Kaca dan Water Spot
+
+Jamur kaca atau *water spot* muncul ketika butiran air hujan maupun sisa air cucian mengering sendiri di bawah sinar matahari. Mineral yang tertinggal akan menempel membentuk kerak putih kusam sehingga menyilaukan mata saat berkendara malam hari.
+
+## Cara Aman Membersihkan Jamur Kaca
+
+1. **Cuci mobil di tempat teduh** menggunakan sampo mobil ber-pH netral supaya permukaan kaca tidak panas saat dibersihkan.
+2. **Gunakan cairan pembersih jamur kaca secukupnya** pada aplikator busa atau kain mikrofiber lembut, lalu kerjakan per bidang kecil sekitar 30 × 30 cm.
+3. **Hindari kaca spion samping berlapis biru atau krom** jika memakai cairan asam kuat karena berisiko meninggalkan bercak permanen.
+4. **Bilas dengan air mengalir hingga bersih** lalu keringkan segera memakai lap mikrofiber bersih agar mineral air tidak kembali mengering.
+
+## Langkah Pencegahan Jangka Panjang
+
+Kebiasaan terbaik agar jamur kaca tidak cepat balik adalah mengeringkan bodi setiap selesai kehujanan dan **menutup kendaraan dengan sarung mobil sesuai lokasi parkir**. Untuk carport berkanopi, seri **Polyester Premium** sudah cukup membantu menahan embun dan debu. Sementara untuk parkir terbuka tanpa atap, **Taslan waterproof** melindungi kaca dan atap dari guyuran hujan asam secara lebih maksimal.
+
+## Kapan Sebaiknya Kaca Diberi Pelindung Tambahan?
+
+Setelah jamur benar-benar bersih, aplikasikan *glass coating* atau pelindung efek daun talas agar air hujan mudah meluncur saat berkendara di jalan tol.`,
+    category: 'Perawatan Mobil',
+    coverImage: '/images/articles/jamur-kaca-mobil.jpg',
+    author: 'Tim Perawatan Nuscart',
+    readMinutes: 5,
+    seoTitle: 'Cara Menghilangkan Jamur Kaca & Water Spot Mobil — Nuscart',
+    seoDescription:
+      'Langkah aman menghilangkan jamur kaca dan water spot mobil tanpa menggores permukaan serta cara mencegahnya muncul kembali.',
+    seoKeywords:
+      'cara menghilangkan jamur kaca mobil, bersihkan water spot mobil, perawatan kaca mobil hujan',
+    status: 'Terbit',
+    publishedAt: '2027-01-02',
+  },
+  {
+    id: 'art-tips-parkir-mobil-di-bawah-pohon',
+    slug: 'bahaya-getah-pohon-dan-kotoran-burung-pada-cat-mobil',
+    title: 'Bahaya Getah Pohon & Kotoran Burung pada Cat Mobil Serta Cara Mencegahnya',
+    excerpt:
+      'Parkir di bawah pohon rindang memang terasa teduh, tetapi getah dan kotoran burung bersifat asam dan bisa mengikis pernis cat bila dibiarkan mengering.',
+    content: `## Mengapa Getah Pohon dan Kotoran Burung Berbahaya?
+
+Di iklim tropis Indonesia, meneduhkan mobil di bawah pohon sering dianggap cara paling praktis menghindari panas siang. Namun ranting pohon kerap meneteskan getah lengket serta menjadi tempat hinggap burung. Kotoran burung memiliki kandungan asam tinggi yang sanggup menembus lapisan *clear coat* hanya dalam hitungan jam saat terkena panas matahari.
+
+## Penanganan Cepat Saat Sudah Terkena
+
+- **Jangan digosok dalam kondisi kering** karena partikel kasar di dalam kotoran burung dapat meninggalkan baret dalam.
+- **Lunakkan terlebih dahulu dengan air hangat atau cairan detailer** di atas tisu atau kain mikrofiber basah selama 2–3 menit.
+- **Angkat kotoran dengan gerakan menepuk lembut**, bukan menekan memutar.
+- **Untuk getah pohon membandel**, gunakan pembersih getah khusus (*tar & sap remover*) lalu bilas dan lap kering.
+
+## Solusi Praktis Jika Terpaksa Parkir di Bawah Pohon
+
+Apabila garasi rumah atau tempat kerja memang berada dekat pepohonan rindang, membiasakan diri memakai **cover mobil berukuran pas sesuai tipe kendaraan** jauh lebih hemat dibanding biaya poles ulang bodi.
+
+- Gunakan **Polyester Standar** atau **Polyester Premium** bila area parkir berada di bawah kanopi namun masih sering kejatuhan debu dan daun kering.
+- Pilih **Taslan** apabila mobil berada langsung di area terbuka yang rawan getah, ranting kecil, sekaligus hujan deras.`,
+    category: 'Perawatan Mobil',
+    coverImage: '/images/articles/parkir-bawah-pohon.jpg',
+    author: 'Tim Perawatan Nuscart',
+    readMinutes: 4,
+    seoTitle: 'Bahaya Getah Pohon & Kotoran Burung pada Cat Mobil — Nuscart',
+    seoDescription:
+      'Ketahui risiko getah pohon dan kotoran burung terhadap pernis cat mobil, cara membersihkannya dengan aman, dan perlindungan saat parkir.',
+    seoKeywords:
+      'getah pohon merusak cat mobil, kotoran burung cat mobil, parkir mobil di bawah pohon',
+    status: 'Terbit',
+    publishedAt: '2027-01-02',
+  },
+  {
+    id: 'art-merawat-mobil-jarang-dipakai',
+    slug: 'tips-merawat-mobil-yang-jarang-dipakai-agar-cat-dan-aki-awet',
+    title: '7 Tips Merawat Mobil yang Jarang Dipakai Agar Cat, Karet, dan Aki Tetap Awet',
+    excerpt:
+      'Mobil kedua atau kendaraan akhir pekan tetap butuh perhatian rutin agar tidak kusam, lembap, atau mengalami kendala aki soak dan ban kempis.',
+    content: `## Mobil Jarang Jalan Bukan Berarti Bebas Perawatan
+
+Kendaraan yang lebih sering terparkir di garasi tetap menghadapi penumpukan debu halus, kelembapan malam hari, penurunan tekanan angin ban, dan pengosongan daya aki secara perlahan.
+
+## 7 Langkah Sederhana Merawat Mobil Akhir Pekan
+
+1. **Cuci dan keringkan tuntas sebelum disimpan** agar sisa kotoran jalan tidak mengendap berminggu-minggu pada cat dan kolong.
+2. **Tutup dengan cover mobil breathable** supaya debu rumah, bulu hewan, dan percikan air cucian garasi tidak langsung menyentuh pernis.
+3. **Panaskan mesin 10–15 menit seminggu sekali** atau ajak berkeliling singkat agar oli bersirkulasi dan aki kembali terisi.
+4. **Pastikan tekanan ban sesuai rekomendasi pabrikan** untuk mencegah permukaan ban berubah bentuk (*flat spot*).
+5. **Hindari menarik rem tangan terlalu kencang dalam waktu sangat lama** di lantai datar kering; gunakan pengganjal roda bila diperlukan.
+6. **Cek kondisi ruang mesin dari sarang tikus** secara berkala, terutama kabel sensor dan selang washer.
+7. **Angin-anginkan cover dan buka kaca sesekali** saat cuaca cerah agar kabin tetap segar bebas bau apek.
+
+## Pilih Cover yang Ringan dan Praktis
+
+Untuk mobil yang rutin disimpan di garasi rumah, varian **Polyester Standar (luar silver, dalam hitam)** atau **Polyester Premium (luar silver, dalam putih)** sangat ideal karena ringan, mudah dibuka sendiri kapan saja, dan tetap menjaga sirkulasi udara bodi.`,
+    category: 'Tips Berkendara',
+    coverImage: '/images/articles/rawat-mobil-jarang-dipakai.jpg',
+    author: 'Tim Nuscart',
+    readMinutes: 5,
+    seoTitle: '7 Tips Merawat Mobil yang Jarang Dipakai Agar Awet — Nuscart',
+    seoDescription:
+      'Panduan menyimpan dan merawat mobil jarang dipakai atau mobil akhir pekan supaya cat tetap mengilap, aki sehat, dan kabin bebas lembap.',
+    seoKeywords:
+      'tips merawat mobil jarang dipakai, simpan mobil di garasi lama, cover mobil garasi rumah',
+    status: 'Terbit',
+    publishedAt: '2027-01-02',
+  },
+  {
+    id: 'art-cover-mobil-warna-hitam-putih',
+    slug: 'rekomendasi-cover-mobil-aman-untuk-cat-hitam-dan-putih',
+    title: 'Tips Memilih Cover Mobil yang Aman untuk Cat Hitam & Putih Agar Bebas Baret Halus',
+    excerpt:
+      'Cat hitam paling mudah menampakkan swirl mark, sedangkan cat putih sensitif terhadap noda lembap dan luntur. Simak cara memilih cover yang tepat.',
+    content: `## Tantangan Khusus Mobil Warna Hitam dan Putih
+
+Pemilik mobil berwarna **hitam solid/metalik** pasti akrab dengan garis baret halus (*swirl mark*) yang langsung terlihat di bawah cahaya lampu. Sebaliknya, mobil berwarna **putih mutiara** rentan terlihat kusam atau kekuningan bila sering terpapar sinar UV dan kain sarung berkualitas rendah yang mudah luntur.
+
+## Ciri Cover Mobil yang Aman untuk Cat Sensitif
+
+- **Pilih lapisan dalam halus dan tidak luntur**, hindari kain kasar berbahan plastik terpal tipis yang mudah menggesek pernis saat tertiup angin.
+- **Sesuaikan ukuran dengan merek dan tipe mobil**, karena cover terlalu longgar akan terus berkibar seperti layar saat angin bertiup.
+- **Pastikan ada pengunci elastis dan tali pengaman** di bagian bawah supaya kain menempel tenang mengikuti siluet bodi.
+- **Perhatikan lokasi parkir**: gunakan kain bernapas (*breathable*) untuk garasi dan kain rapat tahan air untuk area luar terbuka.
+
+## Rekomendasi Varian Sesuai Warna Mobil
+
+- **Polyester Premium (Luar Silver · Lapis Dalam Putih)**: Pilihan favorit untuk cat putih maupun hitam yang diparkir di carport berkanopi karena lapis dalam putih bersih, lembut, dan membantu mengurangi risiko noda luntur.
+- **Taslan (Hitam dengan 2 List Merah)**: Dirancang dengan anyaman serat nilon berkerapatan tinggi untuk mobil parkir outdoor tanpa atap agar terlindung dari hujan deras dan panas siang.
+
+## Kebiasaan Wajib Sebelum Menutup Mobil
+
+Selalu bersihkan pasir dan debu kasar menggunakan kemoceng lembut atau bilas air terlebih dahulu. Kain sebagus apa pun tidak bisa mencegah baret apabila masih ada butiran pasir terjepit di antara bodi dan sarung.`,
+    category: 'Panduan Cover',
+    coverImage: '/images/articles/cover-cat-hitam-putih.jpg',
+    author: 'Tim Pola Nuscart',
+    readMinutes: 4,
+    seoTitle: 'Tips Memilih Cover Mobil Aman untuk Cat Hitam & Putih — Nuscart',
+    seoDescription:
+      'Cara memilih sarung mobil yang tidak luntur dan aman dari baret halus (swirl mark) untuk mobil berwarna hitam dan putih.',
+    seoKeywords:
+      'cover mobil aman cat hitam, sarung mobil tidak luntur cat putih, cegah swirl mark mobil',
+    status: 'Terbit',
+    publishedAt: '2027-01-02',
+  },
+  {
+    id: 'art-beda-cover-mobil-waterproof-dan-anti-debu',
+    slug: 'perbedaan-cover-mobil-waterproof-dan-water-repellent-untuk-iklim-tropis',
+    title: 'Beda Cover Mobil Waterproof dan Water-Repellent: Jangan Salah Beli untuk Iklim Tropis',
+    excerpt:
+      'Istilah anti air pada sarung mobil sering disamakan, padahal tingkat ketahanannya terhadap hujan deras sangat berbeda. Pahami sebelum memesan.',
+    content: `## Memahami Istilah Anti Air pada Kain Cover
+
+Saat mencari sarung mobil secara online, Anda akan sering menemukan istilah **water-repellent** (tahan percikan / efek daun talas ringan) dan **waterproof** (tahan tekanan air hujan lebih lama). Mengetahui perbedaannya akan membantu Anda membeli produk sesuai kondisi garasi sebenarnya.
+
+## Karakteristik Bahan Water-Repellent
+
+Bahan *water-repellent* umumnya lebih ringan dan memiliki sirkulasi udara sangat baik sehingga uap panas dari bodi mobil mudah keluar.
+
+- Air gerimis dan cipratan akan menggelinding di permukaan kain
+- Bobot sangat ringan dan ringkas saat dilipat masuk tas
+- Paling cocok untuk **garasi tertutup** atau **carport berkanopi penuh** yang sesekali terkena tampias
+
+Contoh di katalog Nuscart: **Polyester Standar** dan **Polyester Premium**.
+
+## Karakteristik Bahan Waterproof
+
+Kain *waterproof* memakai anyaman serat lebih rapat yang diberi lapisan pelindung ekstra sehingga menahan tekanan air hujan jauh lebih kuat di ruang terbuka.
+
+- Tahan terhadap guyuran hujan sedang hingga deras di area outdoor
+- Lebih kokoh menghadapi angin dan perubahan suhu siang-malam
+- Tetap perlu sesekali diangin-anginkan setelah hujan reda agar bagian dalam tidak lembap
+
+Contoh di katalog Nuscart: **Taslan (Hitam dengan 2 List Merah)**.
+
+## Ringkasan Cepat Memilih
+
+Jangan memaksakan kain tipis garasi untuk parkir lapangan terbuka, dan sebaliknya bila mobil selalu berada di dalam basement/garasi tertutup, pilih varian **Polyester** agar pemasangan harian jauh lebih praktis dan ekonomis.`,
+    category: 'Perbandingan Bahan',
+    coverImage: '/images/articles/waterproof-vs-water-repellent.jpg',
+    author: 'Tim Produksi Nuscart',
+    readMinutes: 4,
+    seoTitle: 'Beda Cover Mobil Waterproof vs Water-Repellent — Nuscart',
+    seoDescription:
+      'Pahami perbedaan bahan cover mobil waterproof dan water-repellent supaya tepat memilih antara Taslan dan Polyester di iklim tropis.',
+    seoKeywords:
+      'cover mobil waterproof vs water repellent, bahan sarung mobil anti air, beda taslan dan polyester',
+    status: 'Terbit',
+    publishedAt: '2027-01-02',
+  },
+  {
+    id: 'art-persiapan-bodi-mobil-sebelum-mudik-liburan',
+    slug: 'persiapan-eksterior-dan-bodi-mobil-sebelum-ditinggal-mudik-atau-liburan',
+    title: 'Checklist Persiapan Eksterior Mobil Sebelum Ditinggal Mudik atau Liburan Panjang',
+    excerpt:
+      'Pergi ke luar kota beberapa hari hingga berminggu-minggu? Ikuti langkah sederhana ini agar mobil tetap bersih dan aman saat Anda kembali.',
+    content: `## Lindungi Kendaraan Saat Rumah Kosong
+
+Banyak keluarga meninggalkan mobil di garasi atau carport ketika bepergian memakai pesawat atau kereta api. Tanpa persiapan eksterior yang benar, debu tebal, tampias hujan, dan paparan matahari berhari-hari bisa membuat cat kusam bahkan meninggalkan bercak air yang sulit dibersihkan.
+
+## Checklist H-1 Sebelum Berangkat
+
+1. **Cuci bersih seluruh bodi, kaca, dan sela karet pintu** lalu keringkan sempurna hingga tidak ada air tersisa di balik spion.
+2. **Parkirkan di lokasi paling teduh dan aman dari genangan air** atau ranting pohon kering.
+3. **Lipat spion samping dan lepas antena luar** bila model kendaraan menggunakannya agar tidak menekan kain cover.
+4. **Pasang cover mobil sesuai ukuran tipe bodi** dan kencangkan seluruh pengunci elastis maupun tali pengaman angin.
+5. **Simpan kunci cadangan dan dokumen kendaraan di tempat aman** di dalam rumah.
+
+## Memilih Varian yang Tepat Selama Ditinggal
+
+- **Dalam garasi atau carport beratap**: **Polyester Standar** maupun **Polyester Premium** menjaga bodi tetap rapi bebas debu dan goresan ringan.
+- **Carport tanpa atap / halaman terbuka**: **Taslan** membantu menahan perubahan cuaca hujan dan terik matahari selama masa liburan.
+
+Setibanya di rumah, lepaskan cover dari sisi depan ke belakang sambil melihat sekeliling bodi. Mobil Anda siap langsung dipakai tanpa harus mengantre cuci terlebih dahulu.`,
+    category: 'Tips Berkendara',
+    coverImage: '/images/articles/persiapan-eksterior-liburan.jpg',
+    author: 'Tim Nuscart',
+    readMinutes: 4,
+    seoTitle: 'Checklist Eksterior Mobil Sebelum Ditinggal Liburan — Nuscart',
+    seoDescription:
+      'Panduan menyiapkan bodi, kaca, dan perlindungan cover mobil sebelum ditinggal mudik atau liburan panjang agar tetap bersih saat pulang.',
+    seoKeywords:
+      'persiapan mobil ditinggal liburan, melindungi mobil saat mudik, checklist eksterior mobil',
+    status: 'Terbit',
+    publishedAt: '2027-01-02',
+  },
 ];

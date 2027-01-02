@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Search } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteContext';
@@ -12,13 +12,23 @@ const CATEGORIES: Array<'Semua' | ArticleCategory> = [
   'Tips Berkendara',
 ];
 
+const PAGE_SIZE = 6;
+
 export const ArticlesPage: React.FC = () => {
   const { articles, settings } = useSiteSettings();
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | ArticleCategory>('Semua');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [searchText, selectedCategory]);
 
   const publishedOnly = useMemo(
-    () => articles.filter((art) => art.status === 'Terbit'),
+    () =>
+      [...articles]
+        .filter((art) => art.status === 'Terbit')
+        .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '')),
     [articles]
   );
 
@@ -36,8 +46,14 @@ export const ArticlesPage: React.FC = () => {
     });
   }, [publishedOnly, searchText, selectedCategory]);
 
+  const visibleArticles = useMemo(
+    () => filtered.slice(0, visibleCount),
+    [filtered, visibleCount]
+  );
+  const remainingCount = Math.max(0, filtered.length - visibleArticles.length);
+
   return (
-    <div className="bg-slate-50 min-h-screen py-12 lg:py-16">
+    <div className="bg-section-mist min-h-screen py-12 lg:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="max-w-3xl space-y-2.5">
           <p className="text-xs font-semibold text-blue-700">
@@ -91,13 +107,14 @@ export const ArticlesPage: React.FC = () => {
 
         {/* Article Cards */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((article) => (
-              <Link
-                key={article.id}
-                to={`/artikel/${article.slug}`}
-                className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-slate-300 transition-colors"
-              >
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visibleArticles.map((article) => (
+                <Link
+                  key={article.id}
+                  to={`/artikel/${article.slug}`}
+                  className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-slate-300 transition-colors"
+                >
                 <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
                   {article.coverImage ? (
                     <img
@@ -138,7 +155,27 @@ export const ArticlesPage: React.FC = () => {
                   </div>
                 </div>
               </Link>
-            ))}
+              ))}
+            </div>
+
+            {filtered.length > PAGE_SIZE && (
+              <div className="flex flex-col items-center justify-center gap-2.5 pt-2">
+                <p className="text-xs text-slate-600 tabular-nums">
+                  Menampilkan <strong>{visibleArticles.length}</strong> dari{' '}
+                  <strong>{filtered.length}</strong> artikel
+                </p>
+                {remainingCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow-sm transition-colors whitespace-nowrap"
+                  >
+                    Tampilkan {Math.min(PAGE_SIZE, remainingCount)} Artikel Berikutnya
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <div className="bg-white border border-slate-200 rounded-xl p-10 text-center max-w-lg mx-auto space-y-3">

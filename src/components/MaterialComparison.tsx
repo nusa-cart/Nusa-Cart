@@ -5,8 +5,8 @@ import { MATERIAL_COMPARISON, MATERIAL_VARIANTS } from '../data/catalog';
 
 export const MaterialComparison: React.FC = () => {
   return (
-    <section className="py-16 lg:py-20 bg-slate-50 border-y border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-16 lg:py-20 bg-section-sand border-y border-stone-200/80 overflow-hidden">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-semibold tracking-wide text-blue-700 mb-2">
             Panduan Pemilihan 3 Varian Bahan

@@ -244,7 +244,11 @@ export function isSafeMediaKey(key: string): boolean {
 export function isSafePublicUrl(url: string): boolean {
   const trimmed = url.trim();
   if (!trimmed) return true;
-  if (trimmed.startsWith('/api/media/') || trimmed.startsWith('/src/assets/')) {
+  if (
+    trimmed.startsWith('/api/media/') ||
+    trimmed.startsWith('/src/assets/') ||
+    trimmed.startsWith('/images/')
+  ) {
     return true;
   }
   if (trimmed.startsWith('data:image/')) {

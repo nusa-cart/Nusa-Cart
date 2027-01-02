@@ -27,7 +27,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen py-12 lg:py-16">
+    <div className="bg-section-sand min-h-screen py-12 lg:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold text-blue-700">
