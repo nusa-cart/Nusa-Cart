@@ -183,6 +183,62 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               <p className="text-sm text-slate-400 leading-relaxed max-w-md">
                 {settings.footerDescription}
               </p>
+
+              <div className="pt-2">
+                <p className="text-xs font-semibold text-slate-300 mb-2.5">
+                  Ikuti Media Sosial Kami
+                </p>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href="https://web.facebook.com/p/Nusacart-Car-Cover-61595153922320"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook Nusacart Car Cover"
+                    title="Facebook"
+                    className="w-9 h-9 rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:text-white hover:border-blue-500/60 hover:bg-blue-600/20 flex items-center justify-center transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/nusacart.official"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram @nusacart.official"
+                    title="Instagram"
+                    className="w-9 h-9 rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:text-white hover:border-pink-500/60 hover:bg-pink-600/20 flex items-center justify-center transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                      <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.9 1.45a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.tiktok.com/@nusacart.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok @nusacart.com"
+                    title="TikTok"
+                    className="w-9 h-9 rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:text-white hover:border-slate-400 hover:bg-white/10 flex items-center justify-center transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78c.3 0 .59.05.86.13V9.01a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.15 15.3 6.34 6.34 0 0 0 9.49 21.6a6.34 6.34 0 0 0 6.33-6.3V8.76a8.24 8.24 0 0 0 4.77 1.52V6.84a4.85 4.85 0 0 1-1-.15z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@nusacart"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube @nusacart"
+                    title="YouTube"
+                    className="w-9 h-9 rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:text-white hover:border-red-500/60 hover:bg-red-600/20 flex items-center justify-center transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.54 3.55 12 3.55 12 3.55s-7.54 0-9.4.53A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.86.53 9.4.53 9.4.53s7.54 0 9.4-.53a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
 
             <div className="md:col-span-3 space-y-3">
@@ -223,11 +279,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <li>
                   <Link to="/kontak" className="hover:text-white transition-colors">
                     Kontak Workshop
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/admin" className="hover:text-white transition-colors">
-                    Portal Admin
                   </Link>
                 </li>
               </ul>

@@ -157,6 +157,26 @@ export const HomePage: React.FC = () => {
                   />
                 </div>
               ))}
+              <div className="w-[132px] shrink-0 snap-start sm:w-auto sm:shrink">
+                <Link
+                  to="/katalog#produk-katalog"
+                  className="group icon-3d-stage w-full h-full flex flex-col items-center justify-center text-center p-3.5 rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50/90 via-white to-sky-50/90 hover:border-blue-400 hover:bg-blue-50 transition-colors focus-visible:outline-2 focus-visible:outline-blue-700"
+                >
+                  <div className="icon-3d-plate w-16 h-16 rounded-2xl flex items-center justify-center mb-3 relative overflow-hidden bg-gradient-to-br from-blue-600 to-blue-800 border border-blue-500/40 text-white">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-5 -left-5 w-16 h-10 bg-white/25 rounded-full blur-[1px] -rotate-12"
+                    />
+                    <ArrowRight className="w-7 h-7 relative z-10 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                  <span className="font-display text-sm font-bold text-blue-900 leading-tight">
+                    Lihat Semua
+                  </span>
+                  <span className="text-[11px] text-blue-700/85 mt-0.5">
+                    Buka katalog lengkap
+                  </span>
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
