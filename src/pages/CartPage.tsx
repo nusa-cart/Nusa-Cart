@@ -120,6 +120,7 @@ export const CartPage: React.FC = () => {
         items: items.map((it) => ({
           productId: it.productId,
           productName: it.productName,
+          kodeSeri: (it.kodeSeri ?? '').trim().slice(0, 40),
           image: it.image,
           carBrand: it.carBrand,
           carModel: it.carModel,

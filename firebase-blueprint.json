@@ -264,6 +264,11 @@
           "type": "array",
           "description": "Maksimal 5 URL foto detail produk lainnya."
         },
+        "kodeSeri": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Kode seri ukuran internal gudang (opsional, tampil di Admin dan label resi A6)."
+        },
         "deskripsi": {
           "type": "string",
           "maxLength": 15000

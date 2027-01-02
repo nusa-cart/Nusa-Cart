@@ -71,6 +71,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 ...it,
                 quantity: Math.min(20, it.quantity + incoming.quantity),
                 unitPrice: incoming.unitPrice,
+                kodeSeri: incoming.kodeSeri ?? it.kodeSeri,
               }
             : it
         );

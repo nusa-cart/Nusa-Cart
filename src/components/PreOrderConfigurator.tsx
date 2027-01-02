@@ -113,6 +113,7 @@ export const PreOrderConfigurator: React.FC<PreOrderConfiguratorProps> = ({
       productId: product.id,
       productSlug: product.slug,
       productName: product.nama,
+      kodeSeri: (product.kodeSeri ?? '').trim().slice(0, 40),
       image: product.gambar,
       carBrand: effectiveBrand,
       carModel: carModel.trim(),

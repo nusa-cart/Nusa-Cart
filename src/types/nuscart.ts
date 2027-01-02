@@ -84,6 +84,7 @@ export interface Product {
   pilihanWarna: ColorOption[];
   gambar: string;
   galeriGambar?: string[];
+  kodeSeri?: string;
   deskripsi: string;
 }
 
@@ -218,6 +219,7 @@ export interface CartItem {
   productId: string;
   productSlug: string;
   productName: string;
+  kodeSeri?: string;
   image: string;
   carBrand: string;
   carModel: string;
@@ -231,6 +233,7 @@ export interface CartItem {
 export interface OrderItemSnapshot {
   productId: string;
   productName: string;
+  kodeSeri?: string;
   image: string;
   carBrand: string;
   carModel: string;

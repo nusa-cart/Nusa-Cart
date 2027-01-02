@@ -17,6 +17,7 @@ function getLabelItems(order: PreOrderRecord) {
     {
       productId: order.productId,
       productName: order.productName,
+      kodeSeri: '',
       image: '',
       carBrand: order.carBrand,
       carModel: order.carModel,
@@ -199,9 +200,17 @@ const SingleA6Label: React.FC<{
                 className="flex items-start justify-between gap-[2mm] px-[2mm] py-[1.2mm] text-[7.2pt] leading-[1.25]"
               >
                 <div className="min-w-0">
-                  <div className="font-bold truncate">{it.productName}</div>
-                  <div className="text-[6.7pt] text-black/85">
-                    {it.carBrand} {it.carModel} ({it.carYear}) · {it.material}
+                  <div className="font-bold leading-[1.25] break-words">
+                    {it.kodeSeri?.trim() ? (
+                      <span className="inline-block bg-black text-white font-mono text-[6.8pt] font-extrabold uppercase px-[1.4mm] py-[0.2mm] mr-[1.2mm] align-baseline tracking-wide">
+                        {it.kodeSeri.trim()}
+                      </span>
+                    ) : null}
+                    <span>{it.productName}</span>
+                  </div>
+                  <div className="text-[6.7pt] text-black/90 mt-[0.3mm]">
+                    {it.carBrand} {it.carModel} ({it.carYear}) ·{' '}
+                    <span className="font-bold">{it.material}</span>
                   </div>
                 </div>
                 <div className="font-mono font-extrabold text-[8pt] shrink-0">

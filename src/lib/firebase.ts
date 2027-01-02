@@ -265,6 +265,7 @@ function mapDocToOrder(id: string, data: Record<string, unknown>): PreOrderRecor
         .map((it) => ({
           productId: String(it.productId ?? ''),
           productName: String(it.productName ?? ''),
+          kodeSeri: String(it.kodeSeri ?? ''),
           image: String(it.image ?? ''),
           carBrand: String(it.carBrand ?? ''),
           carModel: String(it.carModel ?? ''),
@@ -386,6 +387,7 @@ export async function createCheckoutOrder(params: {
   const sanitizedItems: OrderItemSnapshot[] = params.items.slice(0, 20).map((it) => ({
     productId: it.productId.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || 'produk',
     productName: it.productName.trim().slice(0, 120),
+    kodeSeri: (it.kodeSeri ?? '').trim().slice(0, 40),
     image: (it.image.startsWith('data:') ? '' : it.image).trim().slice(0, 400),
     carBrand: it.carBrand.trim().slice(0, 50),
     carModel: it.carModel.trim().slice(0, 80),
@@ -686,6 +688,7 @@ function mapDocToProduct(id: string, data: Record<string, unknown>): Product {
     galeriGambar: Array.isArray(data.galeriGambar)
       ? data.galeriGambar.map(String).filter(Boolean).slice(0, 5)
       : undefined,
+    kodeSeri: String(data.kodeSeri ?? '').trim().slice(0, 40),
     deskripsi: String(data.deskripsi ?? ''),
   };
 }
@@ -811,6 +814,7 @@ export async function saveProductToFirestore(product: Product): Promise<Product>
       .map((g) => g.trim().slice(0, 58000))
       .filter(Boolean)
       .slice(0, 5),
+    kodeSeri: (product.kodeSeri ?? '').trim().slice(0, 40),
     deskripsi: (product.deskripsi.trim() || cleanName).slice(0, 15000),
     updatedAt: serverTimestamp(),
   };

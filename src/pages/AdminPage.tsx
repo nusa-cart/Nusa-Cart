@@ -185,6 +185,7 @@ const EMPTY_PRODUCT_FORM: Product = {
   ],
   pilihanWarna: COLOR_PALETTE.slice(0, 3),
   gambar: COVER_IMAGE_PRESETS[0].url,
+  kodeSeri: '',
   deskripsi: '',
 };
 
@@ -375,6 +376,7 @@ export const AdminPage: React.FC = () => {
         prices.Taslan
       ),
       galeriGambar: getProductGalleryImages(product),
+      kodeSeri: product.kodeSeri ?? '',
     });
     setBrandsInput(product.merekCocok.join(', '));
     setModelsInput(product.contohMobil.join(', '));
@@ -500,6 +502,7 @@ export const AdminPage: React.FC = () => {
         hargaCoretTaslan: sanitizeCompare(editingProduct.hargaCoretTaslan),
         hargaPolyester: standar,
         hargaDasar: minPrice,
+        kodeSeri: (editingProduct.kodeSeri ?? '').trim().slice(0, 40),
         slug:
           editingProduct.slug.trim() ||
           editingProduct.nama
@@ -604,7 +607,10 @@ export const AdminPage: React.FC = () => {
         return false;
       }
       if (q) {
-        const hay = `${ord.orderCode} ${ord.customerName} ${ord.carBrand} ${ord.carModel} ${ord.productName} ${ord.trackingNumber ?? ''} ${ord.shippingCourier ?? ''}`.toLowerCase();
+        const itemCodes = (ord.items ?? [])
+          .map((it) => `${it.kodeSeri ?? ''} ${it.productName ?? ''}`)
+          .join(' ');
+        const hay = `${ord.orderCode} ${ord.customerName} ${ord.carBrand} ${ord.carModel} ${ord.productName} ${itemCodes} ${ord.trackingNumber ?? ''} ${ord.shippingCourier ?? ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -615,7 +621,7 @@ export const AdminPage: React.FC = () => {
     const q = productSearch.trim().toLowerCase();
     if (!q) return products;
     return products.filter((p) =>
-      `${p.nama} ${p.kategoriBodi} ${p.bahan} ${p.contohMobil.join(' ')}`
+      `${p.nama} ${p.kodeSeri ?? ''} ${p.kategoriBodi} ${p.bahan} ${p.contohMobil.join(' ')}`
         .toLowerCase()
         .includes(q)
     );
@@ -960,7 +966,7 @@ export const AdminPage: React.FC = () => {
                       type="search"
                       value={orderSearch}
                       onChange={(e) => setOrderSearch(e.target.value)}
-                      placeholder="Cari kode pesanan, nama pembeli, kurir, resi, atau mobil..."
+                      placeholder="Cari kode pesanan, kode seri, nama pembeli, kurir, resi, atau mobil..."
                       className="w-full h-10 pl-10 pr-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-700"
                     />
                   </div>
@@ -1146,7 +1152,12 @@ export const AdminPage: React.FC = () => {
                             {order.items && order.items.length > 0 ? (
                               <ul className="space-y-1 text-xs">
                                 {order.items.map((it, idx) => (
-                                  <li key={`${order.id}-item-${idx}`} className="text-slate-700">
+                                  <li key={`${order.id}-item-${idx}`} className="text-slate-700 leading-relaxed">
+                                    {it.kodeSeri?.trim() ? (
+                                      <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white px-1.5 py-0.5 rounded mr-1.5 align-baseline">
+                                        {it.kodeSeri.trim()}
+                                      </span>
+                                    ) : null}
                                     <span className="font-semibold text-slate-900">
                                       {it.quantity}× {it.productName}
                                     </span>{' '}
@@ -1416,7 +1427,7 @@ export const AdminPage: React.FC = () => {
                     type="search"
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
-                    placeholder="Cari produk di katalog..."
+                    placeholder="Cari nama produk, kode seri, atau tipe mobil..."
                     className="w-full h-10 pl-10 pr-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-700"
                   />
                 </div>
@@ -1474,8 +1485,19 @@ export const AdminPage: React.FC = () => {
                                   className="w-12 h-12 object-cover rounded-md border border-slate-200 shrink-0 bg-slate-100"
                                 />
                                 <div>
-                                  <div className="font-semibold text-slate-900">
-                                    {product.nama}
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className="font-semibold text-slate-900">
+                                      {product.nama}
+                                    </span>
+                                    {product.kodeSeri?.trim() ? (
+                                      <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white px-1.5 py-0.5 rounded">
+                                        {product.kodeSeri.trim()}
+                                      </span>
+                                    ) : (
+                                      <span className="text-[11px] text-slate-400 italic">
+                                        Seri kosong
+                                      </span>
+                                    )}
                                   </div>
                                   <div className="text-xs text-slate-500 line-clamp-1">
                                     {product.contohMobil.slice(0, 4).join(', ')}
@@ -1725,20 +1747,40 @@ export const AdminPage: React.FC = () => {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Subjudul Singkat
-                </label>
-                <input
-                  type="text"
-                  required
-                  maxLength={160}
-                  value={editingProduct.subjudul}
-                  onChange={(e) =>
-                    setEditingProduct({ ...editingProduct, subjudul: e.target.value })
-                  }
-                  className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Subjudul Singkat
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    maxLength={160}
+                    value={editingProduct.subjudul}
+                    onChange={(e) =>
+                      setEditingProduct({ ...editingProduct, subjudul: e.target.value })
+                    }
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Kode Seri (Internal Gudang)
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={40}
+                    value={editingProduct.kodeSeri ?? ''}
+                    onChange={(e) =>
+                      setEditingProduct({ ...editingProduct, kodeSeri: e.target.value })
+                    }
+                    placeholder="Mis. Seri A, Seri B, Seri C"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono uppercase placeholder:normal-case placeholder:font-sans"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Hanya tampil di Admin &amp; label resi A6.
+                  </p>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

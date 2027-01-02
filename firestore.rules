@@ -156,7 +156,7 @@ service cloud.firestore {
           'hargaCoretPolyesterStandar', 'hargaCoretPolyesterPremium', 'hargaCoretTaslan',
           'ratingAntiAir', 'ratingUV', 'labelStok', 'featured',
           'popularitas', 'merekCocok', 'contohMobil', 'fiturUtama',
-          'gambar', 'galeriGambar', 'deskripsi', 'updatedAt'
+          'gambar', 'galeriGambar', 'kodeSeri', 'deskripsi', 'updatedAt'
         ])
         && data.slug is string
         && data.slug.size() >= 2
@@ -233,6 +233,10 @@ service cloud.firestore {
           data.galeriGambar is list
           && data.galeriGambar.size() <= 5
           && (data.galeriGambar.size() == 0 || (data.galeriGambar[0] is string && data.galeriGambar[0].size() <= 60000))
+        ))
+        && (!('kodeSeri' in data) || (
+          data.kodeSeri is string
+          && data.kodeSeri.size() <= 40
         ))
         && data.deskripsi is string
         && data.deskripsi.size() >= 5
@@ -454,7 +458,7 @@ service cloud.firestore {
           'hargaCoretPolyesterStandar', 'hargaCoretPolyesterPremium', 'hargaCoretTaslan',
           'ratingAntiAir', 'ratingUV', 'labelStok', 'featured',
           'popularitas', 'merekCocok', 'contohMobil', 'fiturUtama',
-          'gambar', 'galeriGambar', 'deskripsi', 'updatedAt'
+          'gambar', 'galeriGambar', 'kodeSeri', 'deskripsi', 'updatedAt'
         ]);
       allow delete: if isAdmin() && isValidId(productId);
     }
