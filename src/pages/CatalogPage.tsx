@@ -167,7 +167,7 @@ export const CatalogPage: React.FC = () => {
               </button>
             )}
           </div>
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-5 lg:grid-cols-10 sm:gap-3">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-5 lg:grid-cols-5 xl:grid-cols-8 sm:gap-3">
             {brandCategories.map((brand) => {
               const active =
                 selectedBrand.toLowerCase() === brand.name.toLowerCase();
