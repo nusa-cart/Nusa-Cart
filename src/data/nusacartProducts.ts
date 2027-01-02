@@ -1,13 +1,21 @@
 import { ColorOption, Product } from '../types/nuscart';
 
-const DEFAULT_VARIANT_COLOR: ColorOption = {
+export const DEFAULT_VARIANT_COLOR: ColorOption = {
   id: 'baku-varian',
   label: 'Sesuai Varian Bahan',
   hexPrimary: '#CBD5E1',
   hexSecondary: '#0F172A',
 };
 
-function buildNusacartDescription(carName: string): string {
+export const DEFAULT_GALLERY_SLIDES: string[] = [
+  'https://nusacart.com/wp-content/uploads/2026/10/1-Hasil-Lipatan-dan-Tas-Penyimpanan-3-Varian-Cover-Mobil-Nusacart.jpg',
+  'https://nusacart.com/wp-content/uploads/2026/10/2-Detail-Bahan-Polyester-Standar-Cover-Mobil-Nusacart.jpg',
+  'https://nusacart.com/wp-content/uploads/2026/10/3-Detail-Jahitan-dan-Sistem-Pengunci-Polyester-Standar-Cover-Mobil-Nusacart.jpg',
+  'https://nusacart.com/wp-content/uploads/2026/10/4-Detail-Bahan-Polyester-Premium-Cover-Mobil-Nusacart.jpg',
+  'https://nusacart.com/wp-content/uploads/2026/10/5-Detail-Jahitan-dan-Sistem-Pengunci-Polyester-Premium-Cover-Mobil-Nusacart.jpg',
+];
+
+export function buildNusacartDescription(carName: string): string {
   return `<h3><strong>COVER SARUNG MOBIL ${carName.toUpperCase()}</strong></h3>
 <p><strong>3 Pilihan Bahan: Polyester Standard, Polyester Premium &amp; Taslan</strong></p>
 <p>Lindungi mobil kesayangan Anda dari paparan sinar matahari, debu, kotoran, dan hujan dengan cover mobil NUSACART yang dirancang untuk membantu menjaga kendaraan saat tidak digunakan.</p>
@@ -62,7 +70,7 @@ function buildNusacartDescription(carName: string): string {
 <p>Terima kasih telah memilih NUSACART.</p>`;
 }
 
-const DEFAULT_FITUR = [
+export const DEFAULT_FITUR = [
   'Tersedia 3 pilihan bahan: Polyester Standar, Polyester Premium, dan Taslan',
   'Karet elastis keliling membantu cover terpasang lebih rapat pada bodi',
   '4 pengait velg menjaga posisi cover agar tidak mudah bergeser',

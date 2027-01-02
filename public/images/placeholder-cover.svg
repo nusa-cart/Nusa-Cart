@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)" />
+  <rect x="36" y="36" width="728" height="728" rx="32" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="14 10" />
+
+  <!-- Minimal Car Cover Silhouette -->
+  <g transform="translate(150, 250)">
+    <ellipse cx="250" cy="212" rx="225" ry="22" fill="#CBD5E1" opacity="0.65" />
+    <path d="M28 188 C28 148 48 118 92 108 L152 46 C172 26 202 18 248 18 L314 18 C354 18 384 30 404 54 L444 102 C474 114 486 144 486 188 L470 202 C458 210 442 212 424 212 L84 212 C62 212 42 204 28 188 Z" fill="url(#accent)" opacity="0.92" />
+    <path d="M92 110 C175 130 335 130 442 104" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="5" stroke-linecap="round" />
+    <path d="M168 54 L322 54 C350 54 374 64 392 84 L412 106 L124 106 Z" fill="#FFFFFF" fill-opacity="0.14" />
+    <path d="M52 176 L458 176" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="10 8" />
+    <circle cx="132" cy="196" r="24" fill="#0F172A" />
+    <circle cx="132" cy="196" r="10" fill="#64748B" />
+    <circle cx="378" cy="196" r="24" fill="#0F172A" />
+    <circle cx="378" cy="196" r="10" fill="#64748B" />
+  </g>
+
+  <text x="400" y="548" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#0F172A" letter-spacing="1.2">FOTO UTAMA PLACEHOLDER</text>
+  <text x="400" y="586" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#475569">Ganti foto kendaraan di Admin → Produk &amp; Stok</text>
+  <text x="400" y="636" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#1D4ED8" letter-spacing="2">NUSCART · 3 VARIAN BAHAN</text>
+</svg>

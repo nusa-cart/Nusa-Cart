@@ -9,6 +9,7 @@ import {
   Product,
 } from '../types/nuscart';
 import { NUSACART_MIGRATED_PRODUCTS } from './nusacartProducts';
+import { EXPANSION_PRODUCTS } from './catalogExpansion';
 
 export const COMPANY_INFO = {
   brandName: 'Nuscart',
@@ -192,6 +193,42 @@ export const CAR_BRANDS: CarBrandCategory[] = [
     secondaryColor: '#0F172A',
     monogram: 'PRT',
     popularModels: ['Satria Neo', 'Gen-2', 'Persona', 'Exora'],
+  },
+  {
+    id: 'ford',
+    name: 'Ford',
+    country: 'Amerika Serikat',
+    accentColor: '#1E40AF',
+    secondaryColor: '#1E3A8A',
+    monogram: 'FRD',
+    popularModels: ['Fiesta', 'EcoSport', 'Ranger'],
+  },
+  {
+    id: 'isuzu',
+    name: 'Isuzu',
+    country: 'Jepang',
+    accentColor: '#DC2626',
+    secondaryColor: '#991B1B',
+    monogram: 'ISZ',
+    popularModels: ['Panther', 'Traga', 'MU-X', 'D-Max'],
+  },
+  {
+    id: 'mercedes-benz',
+    name: 'Mercedes-Benz',
+    country: 'Jerman',
+    accentColor: '#334155',
+    secondaryColor: '#0F172A',
+    monogram: 'MBZ',
+    popularModels: ['C200', 'Boxer', 'E-Class', 'S-Class'],
+  },
+  {
+    id: 'mini',
+    name: 'MINI',
+    country: 'Inggris',
+    accentColor: '#0F172A',
+    secondaryColor: '#475569',
+    monogram: 'MNI',
+    popularModels: ['Cooper', 'Countryman'],
   },
 ];
 
@@ -422,7 +459,10 @@ export const MATERIAL_COMPARISON: MaterialComparisonRow[] = [
   },
 ];
 
-export const PRODUCTS: Product[] = NUSACART_MIGRATED_PRODUCTS;
+export const PRODUCTS: Product[] = [
+  ...NUSACART_MIGRATED_PRODUCTS,
+  ...EXPANSION_PRODUCTS,
+];
 
 export const STUDIO_COVER_GALLERY = [
   {
