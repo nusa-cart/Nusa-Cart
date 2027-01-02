@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /keranjang
+Disallow: /pesanan
+Disallow: /pembayaran/
+Disallow: /api/
+
+Sitemap: https://nusacart.com/sitemap.xml
