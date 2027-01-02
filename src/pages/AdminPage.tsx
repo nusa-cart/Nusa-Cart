@@ -1659,6 +1659,8 @@ export const AdminPage: React.FC = () => {
           {/* Section 6: R2 Media Library */}
           {activeSection === 'media' && (
             <AdminMediaPanel
+              products={products}
+              onProductsUpdated={refreshProducts}
               onFeedback={(msg) => {
                 setErrorMsg('');
                 setFeedbackMsg(msg);

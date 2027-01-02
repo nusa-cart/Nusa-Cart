@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Check,
+  CloudDownload,
   Copy,
   ExternalLink,
   HardDrive,
@@ -11,7 +12,10 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { auth } from '../../lib/firebase';
+import { LEGACY_MIGRATION_IMAGES } from '../../data/legacyImageMigration';
+import { auth, db, saveProductToFirestore } from '../../lib/firebase';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
+import { Product } from '../../types/nuscart';
 
 type MediaFolderFilter =
   | 'all'
@@ -35,8 +39,32 @@ interface R2MediaItem {
 }
 
 interface AdminMediaPanelProps {
+  products?: Product[];
+  onProductsUpdated?: () => Promise<void> | void;
   onFeedback: (msg: string) => void;
   onError: (msg: string) => void;
+}
+
+interface MigrationProgressState {
+  phase: 'idle' | 'images' | 'products' | 'done';
+  done: number;
+  total: number;
+  imported: number;
+  skipped: number;
+  failed: number;
+  productsUpdated: number;
+  productsTotal: number;
+  lastError: string;
+}
+
+function replaceUrlsInText(text: string, urlMap: Record<string, string>): string {
+  let next = text;
+  for (const [oldUrl, newUrl] of Object.entries(urlMap)) {
+    if (next.includes(oldUrl)) {
+      next = next.split(oldUrl).join(newUrl);
+    }
+  }
+  return next;
 }
 
 const FOLDER_TABS: Array<{ id: MediaFolderFilter; label: string }> = [
@@ -71,6 +99,8 @@ function formatDateShort(iso: string): string {
 }
 
 export const AdminMediaPanel: React.FC<AdminMediaPanelProps> = ({
+  products = [],
+  onProductsUpdated,
   onFeedback,
   onError,
 }) => {
@@ -89,6 +119,19 @@ export const AdminMediaPanel: React.FC<AdminMediaPanelProps> = ({
   const [cursor, setCursor] = useState<string | null>(null);
   const [truncated, setTruncated] = useState(false);
   const [unavailableReason, setUnavailableReason] = useState<string>('');
+  const [migrating, setMigrating] = useState(false);
+  const [migrationMap, setMigrationMap] = useState<Record<string, string>>({});
+  const [migrationState, setMigrationState] = useState<MigrationProgressState>({
+    phase: 'idle',
+    done: 0,
+    total: LEGACY_MIGRATION_IMAGES.length,
+    imported: 0,
+    skipped: 0,
+    failed: 0,
+    productsUpdated: 0,
+    productsTotal: 0,
+    lastError: '',
+  });
 
   const getBearerToken = useCallback(async (): Promise<string | null> => {
     const user = auth.currentUser;
@@ -295,6 +338,194 @@ export const AdminMediaPanel: React.FC<AdminMediaPanelProps> = ({
     }
   };
 
+  const handleRunLegacyMigration = async () => {
+    setMigrating(true);
+    const total = LEGACY_MIGRATION_IMAGES.length;
+    let imported = 0;
+    let skipped = 0;
+    let failed = 0;
+    let lastError = '';
+    const urlMap: Record<string, string> = {};
+
+    setMigrationState({
+      phase: 'images',
+      done: 0,
+      total,
+      imported: 0,
+      skipped: 0,
+      failed: 0,
+      productsUpdated: 0,
+      productsTotal: 0,
+      lastError: '',
+    });
+
+    try {
+      const token = await getBearerToken();
+      if (!token) {
+        onError('Sesi admin habis. Silakan login ulang.');
+        setMigrationState((prev) => ({ ...prev, phase: 'idle' }));
+        return;
+      }
+
+      for (let i = 0; i < total; i += 1) {
+        const entry = LEGACY_MIGRATION_IMAGES[i];
+        try {
+          const res = await fetch('/api/media/import-external', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ url: entry.url }),
+          });
+
+          const ct = res.headers.get('content-type') || '';
+          if (!ct.includes('application/json')) {
+            lastError =
+              'Migrasi otomatis ke R2 hanya bisa dijalankan dari situs live Cloudflare (nusa-cart.nusacart.workers.dev/admin).';
+            onError(lastError);
+            setMigrationState((prev) => ({
+              ...prev,
+              phase: 'idle',
+              lastError,
+            }));
+            return;
+          }
+
+          const payload = (await res.json()) as {
+            ok?: boolean;
+            skipped?: boolean;
+            url?: string;
+            error?: string;
+          };
+
+          if (!res.ok || !payload.ok || !payload.url) {
+            failed += 1;
+            lastError = payload.error || `Gagal mengimpor ${entry.stem}`;
+          } else {
+            urlMap[entry.url] = payload.url;
+            if (payload.skipped) {
+              skipped += 1;
+            } else {
+              imported += 1;
+            }
+          }
+        } catch {
+          failed += 1;
+          lastError = `Koneksi gagal saat mengimpor ${entry.stem}`;
+        }
+
+        setMigrationState((prev) => ({
+          ...prev,
+          done: i + 1,
+          imported,
+          skipped,
+          failed,
+          lastError,
+        }));
+      }
+
+      setMigrationMap(urlMap);
+
+      // Update Firestore product documents referencing migrated URLs
+      const migratedCount = Object.keys(urlMap).length;
+      let productsUpdated = 0;
+
+      if (migratedCount > 0) {
+        const existingCloudIds = new Set<string>();
+        try {
+          const snap = await getDocs(query(collection(db, 'products'), limit(250)));
+          snap.docs.forEach((d) => existingCloudIds.add(d.id));
+        } catch {
+          // Proceed with checking main-photo products only if list read fails
+        }
+
+        const targets = products.filter((p) => {
+          const hasMainLegacy = Boolean(urlMap[p.gambar]);
+          if (hasMainLegacy) return true;
+          if (!existingCloudIds.has(p.id)) return false;
+          const hasGalleryLegacy = (p.galeriGambar ?? []).some((g) => Boolean(urlMap[g]));
+          const hasDescLegacy = Object.keys(urlMap).some((u) => p.deskripsi.includes(u));
+          return hasGalleryLegacy || hasDescLegacy;
+        });
+
+        setMigrationState((prev) => ({
+          ...prev,
+          phase: 'products',
+          productsTotal: targets.length,
+        }));
+
+        for (const prod of targets) {
+          const nextMain = urlMap[prod.gambar] || prod.gambar;
+          const nextGallery = (prod.galeriGambar ?? []).map((g) => urlMap[g] || g);
+          const nextDesc = replaceUrlsInText(prod.deskripsi, urlMap);
+
+          if (
+            nextMain === prod.gambar &&
+            nextDesc === prod.deskripsi &&
+            nextGallery.every((g, idx) => g === (prod.galeriGambar ?? [])[idx])
+          ) {
+            continue;
+          }
+
+          try {
+            await saveProductToFirestore({
+              ...prod,
+              gambar: nextMain,
+              galeriGambar: nextGallery,
+              deskripsi: nextDesc,
+            });
+            productsUpdated += 1;
+            setMigrationState((prev) => ({
+              ...prev,
+              productsUpdated,
+            }));
+          } catch (err) {
+            lastError =
+              err instanceof Error
+                ? `Gagal memperbarui produk "${prod.nama}": ${err.message}`
+                : `Gagal memperbarui produk "${prod.nama}".`;
+          }
+        }
+
+        if (productsUpdated > 0 && onProductsUpdated) {
+          await onProductsUpdated();
+        }
+      }
+
+      setMigrationState((prev) => ({
+        ...prev,
+        phase: 'done',
+        productsUpdated,
+        lastError,
+      }));
+
+      await loadMedia(activeFolder);
+
+      if (failed === 0) {
+        onFeedback(
+          `Migrasi R2 selesai: ${imported} diimpor baru, ${skipped} sudah ada, ${productsUpdated} produk Firestore diperbarui ke URL R2.`
+        );
+      } else {
+        onFeedback(
+          `Migrasi selesai sebagian: ${imported} baru, ${skipped} sudah ada, ${failed} gagal, ${productsUpdated} produk diperbarui.`
+        );
+        if (lastError) onError(lastError);
+      }
+    } finally {
+      setMigrating(false);
+    }
+  };
+
+  const handleCopyMigrationMap = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(migrationMap, null, 2));
+      onFeedback('Daftar pemetaan URL R2 berhasil disalin.');
+    } catch {
+      onError('Tidak dapat menyalin otomatis. Silakan ulangi di browser.');
+    }
+  };
+
   const totalBytes = items.reduce((acc, item) => acc + (item.size || 0), 0);
 
   return (
@@ -361,6 +592,101 @@ export const AdminMediaPanel: React.FC<AdminMediaPanelProps> = ({
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
         </div>
+      </div>
+
+      {/* Legacy Migration Card (40 unique nusacart.com images -> R2) */}
+      <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
+              <CloudDownload className="w-5 h-5 text-emerald-700" />
+            </div>
+            <div>
+              <h3 className="font-display text-sm font-bold text-slate-900">
+                Migrasi Otomatis Gambar Website Lama ke R2 ({LEGACY_MIGRATION_IMAGES.length} file unik)
+              </h3>
+              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                Memindahkan <strong>33 foto utama produk</strong> + <strong>7 foto galeri &amp; deskripsi bersama</strong> dari{' '}
+                <span className="font-mono">nusacart.com</span> ke folder{' '}
+                <span className="font-mono">products/migrasi/</span> di R2, lalu otomatis memperbarui URL produk yang terhubung. Aman dijalankan ulang tanpa duplikasi.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {migrationState.phase === 'done' && Object.keys(migrationMap).length > 0 && (
+              <button
+                type="button"
+                onClick={handleCopyMigrationMap}
+                className="h-10 px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold whitespace-nowrap"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                Salin Daftar URL R2
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={migrating || uploading}
+              onClick={handleRunLegacyMigration}
+              className="h-10 px-4 inline-flex items-center gap-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            >
+              {migrating ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <CloudDownload className="w-4 h-4" />
+              )}
+              {migrating
+                ? migrationState.phase === 'products'
+                  ? `Memperbarui Produk (${migrationState.productsUpdated}/${migrationState.productsTotal})...`
+                  : `Memindahkan (${migrationState.done}/${migrationState.total})...`
+                : 'Migrasi 40 Gambar ke R2'}
+            </button>
+          </div>
+        </div>
+
+        {migrationState.phase !== 'idle' && (
+          <div className="space-y-2 pt-2 border-t border-slate-100">
+            <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div
+                className="h-full bg-emerald-600 transition-all duration-200"
+                style={{
+                  width: `${Math.min(
+                    100,
+                    Math.round((migrationState.done / Math.max(1, migrationState.total)) * 100)
+                  )}%`,
+                }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular-nums">
+              <span>
+                Progres gambar:{' '}
+                <strong className="text-slate-900">
+                  {migrationState.done}/{migrationState.total}
+                </strong>
+              </span>
+              <span className="text-emerald-700">
+                Diimpor baru: <strong>{migrationState.imported}</strong>
+              </span>
+              <span className="text-slate-700">
+                Sudah ada: <strong>{migrationState.skipped}</strong>
+              </span>
+              {migrationState.failed > 0 && (
+                <span className="text-red-700">
+                  Gagal: <strong>{migrationState.failed}</strong>
+                </span>
+              )}
+              <span>
+                Produk Firestore diperbarui:{' '}
+                <strong className="text-slate-900">{migrationState.productsUpdated}</strong>
+              </span>
+            </div>
+            {migrationState.lastError && (
+              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+                {migrationState.lastError}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Folder Tabs + Summary */}
