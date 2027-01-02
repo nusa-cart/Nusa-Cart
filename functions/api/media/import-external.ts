@@ -92,14 +92,30 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
   try {
     upstream = await fetch(parsed.toString(), {
       method: 'GET',
-      redirect: 'error',
+      redirect: 'manual',
       headers: {
-        Accept: 'image/jpeg,image/png,image/webp,image/*',
+        'User-Agent':
+          'Mozilla/5.0 (compatible; NuscartMediaMigrator/1.0; +https://nuscart.com)',
+        Accept: 'image/jpeg,image/png,image/webp,image/*;q=0.8,*/*;q=0.5',
       },
     });
-  } catch {
+  } catch (err) {
+    const detail =
+      err instanceof Error && err.message
+        ? ` (${err.message.slice(0, 120)})`
+        : '';
     return jsonResponse(
-      { error: 'Gagal mengunduh gambar dari server nusacart.com.' },
+      { error: `Gagal mengunduh gambar dari server nusacart.com.${detail}` },
+      502,
+      request
+    );
+  }
+
+  if (upstream.status >= 300 && upstream.status < 400) {
+    return jsonResponse(
+      {
+        error: `Server sumber melakukan redirect (status ${upstream.status}) yang tidak diizinkan.`,
+      },
       502,
       request
     );
